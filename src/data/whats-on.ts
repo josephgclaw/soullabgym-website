@@ -14,12 +14,12 @@ export interface WhatsOn {
 export const WHATS_ON: WhatsOn[] = [
   {
     label: 'Fight night',
-    title: 'Battle at the Lab 5',
-    when: 'Saturday 7 November',
+    title: 'Battle at the Lab 6',
+    when: 'Saturday 6 February',
     blurb: 'Muay Thai fight night, open to all gyms. D-class exhibition, C-class amateur bouts and junior bouts. First fight 3pm.',
     href: '/fight',
-    cta: 'Event details & tickets',
-    until: '2026-11-07',
+    cta: 'Register or get tickets',
+    until: '2027-02-06',
   },
   {
     label: 'Kids grading',

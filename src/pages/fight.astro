@@ -3,13 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
-// ── Battle at the Lab 5 — event details. Edit here when anything changes. ──
+// ── Battle at the Lab 6 — event details. Edit here when anything changes. ──
 const EVENT = {
-  name: 'Battle at the Lab 5',
+  name: 'Battle at the Lab 6',
+  short: 'BATL 6',
   day: 'Saturday',
-  dateNum: '7',
-  month: 'November',
-  dateLong: 'Saturday 7 November 2026',
+  dateNum: '6',
+  month: 'February',
+  dateLong: 'Saturday 6 February 2027',
   doors: '2PM',
   weighIn: '2:30PM',
   firstFight: '3PM',
@@ -17,7 +18,11 @@ const EVENT = {
 };
 
 // Registration form on/off switch. Set to false to close sign-ups (page stays up, form is replaced by a notice).
-const REGISTRATIONS_OPEN = false;
+const REGISTRATIONS_OPEN = true;
+
+// Event poster. Set to null until the new poster is ready — the page shows a BATL photo in its place.
+// When it arrives: { web: '/photos/batl-6-poster.jpg', full: '/photos/batl-6-poster-full.jpg' }
+const POSTER: { web: string; full: string } | null = null;
 
 const TICKETS = [
   { label: 'Kids', price: '$10' },
@@ -46,9 +51,9 @@ const STRIP = [
 ---
 
 <Layout
-  title="BATL 5 — Battle at the Lab · Sat 7 November | Soul Lab Gym Townsville"
-  description={`BATL — Soul Lab Gym's Muay Thai fight series. Battle at the Lab 5: Saturday 7 November, doors 2pm, first fight 3pm. Open to all gyms. D-class exhibition, C-class amateur and junior bouts. ${REGISTRATIONS_OPEN ? 'Register to fight or grab tickets at the door.' : 'Fighter registrations are closed. Tickets at the door.'}`}
-  ogImage="/photos/batl-5-poster.jpg"
+  title={`${EVENT.short} — Battle at the Lab · Sat ${EVENT.dateNum} ${EVENT.month} | Soul Lab Gym Townsville`}
+  description={`BATL — Soul Lab Gym's Muay Thai fight series. ${EVENT.name}: ${EVENT.day} ${EVENT.dateNum} ${EVENT.month}, doors 2pm, first fight 3pm. Open to all gyms. D-class exhibition, C-class amateur and junior bouts. ${REGISTRATIONS_OPEN ? 'Register to fight or grab tickets at the door.' : 'Fighter registrations are closed. Tickets at the door.'}`}
+  ogImage={POSTER ? POSTER.web : '/photos/batl-kick-crowd.jpg'}
   theme="dark"
 >
   <Fragment slot="head">
@@ -87,7 +92,7 @@ const STRIP = [
       <p class="track text-[11px] sm:text-sm text-batl-bone">Soul Lab Gym presents</p>
 
       <h1 class="wordmark mt-3 sm:mt-5">
-        BATL<span class="sr-only"> — Battle at the Lab 5</span>
+        BATL<span class="sr-only"> — {EVENT.name}</span>
       </h1>
       <div class="rule mx-auto"></div>
       <p class="track-wide cond text-lg sm:text-2xl lg:text-3xl text-batl-bone mt-3">Muay Thai Fight Series</p>
@@ -275,13 +280,21 @@ const STRIP = [
         <p class="track text-[11px] text-batl-bone/70 mt-5">{EVENT.address}</p>
       </div>
 
-      <figure class="poster" data-reveal style="transition-delay:90ms">
-        <img src="/photos/batl-5-poster.jpg" alt="BATL Muay Thai Fight Series poster: Saturday 7 November, first fight 3pm, doors 2pm, Soul Lab Gym, 2/70 Ingham Rd West End" loading="lazy" />
-        <figcaption class="mt-4 flex items-center justify-between gap-4">
-          <span class="track text-[10px] text-batl-bone/60">Share the poster</span>
-          <a href="/photos/batl-5-poster-full.jpg" download="BATL-5-poster.jpg" class="track text-[11px] text-batl-blue hover:text-batl-bone">Download ↓</a>
-        </figcaption>
-      </figure>
+      {POSTER ? (
+        <figure class="poster" data-reveal style="transition-delay:90ms">
+          <img src={POSTER.web} alt={`BATL Muay Thai Fight Series poster: ${EVENT.dateLong}, first fight ${EVENT.firstFight}, doors ${EVENT.doors}, Soul Lab Gym, 2/70 Ingham Rd West End`} loading="lazy" />
+          <figcaption class="mt-4 flex items-center justify-between gap-4">
+            <span class="track text-[10px] text-batl-bone/60">Share the poster</span>
+            <a href={POSTER.full} download={`${EVENT.short.replace(' ', '-')}-poster.jpg`} class="track text-[11px] text-batl-blue hover:text-batl-bone">Download ↓</a>
+          </figcaption>
+        </figure>
+      ) : (
+        <figure class="poster" data-reveal style="transition-delay:90ms">
+          <div class="photo aspect-[4/5] max-w-[440px] mx-auto">
+            <img src="/photos/batl-winner-hand-raised.jpg" alt="Fighter getting his hand raised at Battle at the Lab" style="object-position:center 30%" loading="lazy" />
+          </div>
+        </figure>
+      )}
     </div>
   </section>
 
@@ -307,7 +320,7 @@ const STRIP = [
             <p class="text-batl-bone/70 text-sm">Please try again or contact us at <a href="mailto:soullabgym@gmail.com" class="text-batl-blue underline">soullabgym@gmail.com</a></p>
           </div>
 
-          <form id="fight-form" class="space-y-6">
+          <form id="fight-form" class="space-y-6" data-event={EVENT.short}>
             <fieldset>
               <legend class="fld-label mb-3">Which division? *</legend>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -573,6 +586,7 @@ const STRIP = [
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzKHm1F7cR3KRADN38l9Aas3wAoe32suKGvAy_-H68bABCuxkyQ-pXMhDUoYbs_4EQ/exec';
 
   const form = document.getElementById('fight-form') as HTMLFormElement | null;
+  const EVENT_SHORT = form?.dataset.event || 'BATL';
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const successMsg = document.getElementById('success-msg');
   const errorMsg = document.getElementById('error-msg');
@@ -590,6 +604,7 @@ const STRIP = [
     const disciplines = formData.getAll('disciplines').join(', ');
     const payload = {
       formType: 'adult',
+      event: EVENT_SHORT,
       division,
       name: formData.get('name'),
       email: formData.get('email'),
@@ -609,7 +624,7 @@ const STRIP = [
       form.classList.add('hidden');
       successMsg.classList.remove('hidden');
       document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
-      (window as any).fbq?.('track', 'Lead', { content_name: 'Fight Registration — BATL 5' });
+      (window as any).fbq?.('track', 'Lead', { content_name: `Fight Registration — ${EVENT_SHORT}` });
     } catch {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Register My Interest';
