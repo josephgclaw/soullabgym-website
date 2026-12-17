@@ -2,11 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { TRIAL_OFFER } from '../data/trial';
 ---
 
 <Layout
   title="Book Your Free Trial — Soul Lab Gym"
-  description="Start your 7-day free trial at Soul Lab Gym. Unlimited classes, a free pad session, and loaner gear included. Pick a class from the timetable and book your spot."
+  description={`Book your ${TRIAL_OFFER} at Soul Lab Gym. Loaner gear included. Pick a class from the timetable and book your spot.`}
 >
   <Nav />
 

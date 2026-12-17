@@ -23,12 +23,38 @@ const reviews = [
   { name: 'Mel J.', text: "We have been members at Soul Lab for a few weeks now and I've noticed a huge change in my kids. I can't thank Joseph and the team enough for everything they do." },
   { name: 'Sam B.', text: 'Hands down the best experience for legitimate, authentic, intense Muay Thai training that you will struggle to find anywhere else in Townsville. Great facility, great training. Joe will push you to become the best version of yourself.' },
 ];
+
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['ExerciseGym', 'SportsActivityLocation'],
+  name: 'Soul Lab Gym',
+  url: 'https://soullabgym.com',
+  telephone: '+61432558304',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '2/70 Ingham Road',
+    addressLocality: 'West End',
+    addressRegion: 'QLD',
+    postalCode: '4810',
+    addressCountry: 'AU',
+  },
+  image: 'https://soullabgym.com/og-image.jpg',
+  logo: 'https://soullabgym.com/logo.png',
+  sameAs: [
+    'https://facebook.com/soullabgym',
+    'https://instagram.com/soul.lab.gym',
+    'https://youtube.com/@soullabgym',
+  ],
+};
 ---
 
 <Layout
   title="Soul Lab Gym — Muay Thai & Boxing in Townsville"
   description="Muay Thai and boxing for kids, teens and adults in West End, Townsville. Train with WMO state champion Joseph Gabiola. Start with a free trial."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+  </Fragment>
   <Nav />
 
   <!-- HERO -->
@@ -163,8 +189,6 @@ const reviews = [
     imagePosition="center 40%"
     href="/kids"
     cta="Kids & teens classes"
-    secondaryHref="/stand-strong"
-    secondaryCta="Stand Strong anti-bullying program"
     theme="light"
   >
     <p>Kids start at four. They learn to move, listen and stand their ground — on the mats and at school. Classes are split by age so every kid trains with their own crew.</p>

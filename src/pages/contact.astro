@@ -2,6 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { DAYS, SCHEDULE, formatTime, groupByTime } from '../data/schedule';
+
+const classTimes = DAYS.map((day) => {
+  const times = groupByTime(SCHEDULE[day]).map((group) => {
+    const { time, period } = formatTime(group.time);
+    return `${time}${period}`;
+  });
+  return { day, summary: times.length > 0 ? times.join(', ') : 'Closed' };
+});
 ---
 
 <Layout
@@ -56,12 +65,14 @@ import Footer from '../components/Footer.astro';
             </div>
 
             <div>
-              <h3 class="text-slg-pink font-bold text-lg mb-2">Hours</h3>
-              <p class="text-slg-text-dark text-lg">
-                Monday–Friday: 4 PM – 9 PM<br />
-                Saturday: 10 AM – 5 PM<br />
-                Sunday: Closed
-              </p>
+              <h3 class="text-slg-pink font-bold text-lg mb-2">Class times</h3>
+              <ul class="text-slg-text-dark text-lg space-y-1">
+                {classTimes.map(({ day, summary }) => (
+                  <li>
+                    <span class="font-semibold">{day}:</span> {summary}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

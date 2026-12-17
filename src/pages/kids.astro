@@ -102,24 +102,17 @@ const kids = GROUPS.find((g) => g.id === 'kids')!;
     </div>
   </section>
 
-  <!-- GRADING + STAND STRONG -->
+  <!-- GRADING -->
   <section class="bg-slg-dark py-16 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <a href="/grading" class="panel group" data-reveal>
         <p class="eyebrow mb-3">Belt grading</p>
         <h2 class="font-display text-4xl sm:text-5xl uppercase text-white leading-none mb-4">Something to aim for</h2>
-        <p class="text-white/70 leading-relaxed mb-6">Every kid grades each term, including the ones who started last week. The ladder runs Yellow, Orange, Blue, Green and Red, with four stripes to earn on each belt. Everyone moves one step at a time, so every belt is earned.</p>
+        <p class="text-white/70 leading-relaxed mb-6 max-w-3xl">Every kid grades each term, including the ones who started last week. The ladder runs Yellow, Orange, Blue, Green and Red, with four stripes to earn on each belt. Everyone moves one step at a time, so every belt is earned.</p>
         <div class="belts" aria-hidden="true">
           {['#F5C518', '#F0862B', '#2F7FE0', '#2EAD5B', '#E23B3B'].map((c) => <span style={`--b:${c}`}></span>)}
         </div>
         <span class="panel-cta">Grading details →</span>
-      </a>
-      <a href="/stand-strong" class="panel group" data-reveal style="transition-delay:90ms">
-        <p class="eyebrow mb-3">School holidays · Free</p>
-        <h2 class="font-display text-4xl sm:text-5xl uppercase text-white leading-none mb-4">Stand Strong</h2>
-        <p class="text-white/70 leading-relaxed mb-6">A free two-day anti-bullying program for Townsville kids, run every Queensland school holidays and led by Joseph, an accredited anti-bullying educator. Open to everyone, not just members.</p>
-        <div class="rounded-xl overflow-hidden aspect-[16/7] mb-6"><img src="/photos/kids-coach-thumbsup.jpg" alt="Stand Strong kids with coach" class="w-full h-full object-cover object-[center_40%]" loading="lazy" /></div>
-        <span class="panel-cta">Register interest →</span>
       </a>
     </div>
   </section>

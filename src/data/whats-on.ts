@@ -21,24 +21,6 @@ export const WHATS_ON: WhatsOn[] = [
     cta: 'Register or get tickets',
     until: '2027-02-06',
   },
-  {
-    label: 'Kids grading',
-    title: 'December Belt Grading',
-    when: 'Sat 5 Dec + Mon 7 – Thu 10 Dec',
-    blurb: 'Last week of Term 4. Every kids and teens class grades in its normal session.',
-    href: '/grading',
-    cta: 'Grading details',
-    until: '2026-12-10',
-  },
-  {
-    label: 'School holidays',
-    title: 'Stand Strong',
-    when: 'Queensland school holidays',
-    blurb: 'Our free 2-day anti-bullying program for Townsville kids. Spots open each holidays.',
-    href: '/stand-strong',
-    cta: 'Register interest',
-    until: '2027-12-31',
-  },
 ];
 
 export function currentWhatsOn(today = new Date()): WhatsOn[] {
