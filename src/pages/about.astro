@@ -6,20 +6,20 @@ import Footer from '../components/Footer.astro';
 import TrialCta from '../components/TrialCta.astro';
 import { getAssetImage } from '../lib/images';
 
-const heroImg = getAssetImage('/photos/fresh/about-hero-spotlight.jpg');
+const heroImg = getAssetImage('/photos/about/joseph-bw-champion.jpg');
 const beltsImg = getAssetImage('/photos/about/joseph-belts-sunset.jpg');
 const courageImg = getAssetImage('/photos/about/joseph-courage-fight-1.jpg');
 const kneeImg = getAssetImage('/photos/about/joseph-flying-knee.jpg');
 const bangtaoImg = getAssetImage('/photos/about/joseph-bangtao-training.jpg');
 const scholarshipImg = getAssetImage('/photos/about/joseph-scholarship.jpg');
-const kidsPadsImg = getAssetImage('/photos/fresh/coaching-demo-mat.jpg');
+const kidsPadsImg = getAssetImage('/photos/about/soul-lab-kids-pads.jpg');
 
 const fightGallery = [
   { src: getAssetImage('/photos/about/joseph-rain-fight.jpg'), alt: 'Joseph fighting in the rain' },
-  { src: getAssetImage('/photos/fresh/joe-mongkhon-portrait.jpg'), alt: 'Joseph Gabiola wearing a traditional Muay Thai Mongkhon under arena spotlights' },
+  { src: getAssetImage('/photos/about/joseph-ringwalk.jpg'), alt: 'Joseph ring walk with mongkol' },
   { src: getAssetImage('/photos/about/joseph-destiny-title-weighin.jpg'), alt: 'Joseph at Destiny Muay Thai title weigh-in' },
   { src: getAssetImage('/photos/about/joseph-knockout-punch.jpg'), alt: 'Joseph landing the finishing punch' },
-  { src: getAssetImage('/photos/fresh/fight-weighin-faceoff.jpg'), alt: 'Joseph Gabiola facing off with his opponent at an official Muay Thai weigh-in' },
+  { src: kneeImg, alt: 'Joseph flying knee' },
   { src: getAssetImage('/photos/about/joseph-postfight-team.jpg'), alt: 'Joseph with team post-fight' },
 ];
 ---
@@ -36,14 +36,14 @@ const fightGallery = [
     <div class="absolute inset-0">
       <Image
         src={heroImg}
-        alt="Joseph Gabiola standing in the ring under arena spotlights"
+        alt="Joseph Gabiola"
         widths={[640, 1024, 1600]}
         sizes="100vw"
         format="webp"
         quality={80}
         loading="eager"
         fetchpriority="high"
-        class="w-full h-full object-cover object-[center_20%]"
+        class="w-full h-full object-cover"
       />
       <div class="about-hero-scrim absolute inset-0" aria-hidden="true"></div>
     </div>
@@ -236,7 +236,7 @@ const fightGallery = [
         <div class="overflow-hidden aspect-[4/3] border border-slg-line bg-slg-night">
           <Image
             src={kidsPadsImg}
-            alt="Coach Joseph Gabiola demonstrating punching technique on pads on the Soul Lab Gym mat"
+            alt="Joseph coaching a young student at Soul Lab Gym"
             widths={[480, 760]}
             sizes="(min-width: 1024px) 44vw, 100vw"
             format="webp"

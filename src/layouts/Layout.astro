@@ -43,12 +43,6 @@ const canonicalUrl = new URL(canonicalPath, site).href;
     <link rel="preload" href="/fonts/Anton-Regular.latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/BarlowCondensed-SemiBold.latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Barlow-Regular.latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline>
-      // Auto-hide December Special banner from 1 Jan 2027 00:00 Australia/Brisbane (UTC+10) before first paint to prevent CLS
-      if (Date.now() >= Date.parse('2027-01-01T00:00:00+10:00')) {
-        document.documentElement.classList.add('dec-offer-expired');
-      }
-    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N95Q3GMLXH"></script>
     <script>
@@ -69,18 +63,8 @@ const canonicalUrl = new URL(canonicalPath, site).href;
     </script>
   </head>
   <body class={`min-h-screen font-body antialiased ${theme === 'light' ? 'bg-slg-paper text-slg-ink' : 'bg-slg-night text-slg-bone'}`}>
-    <!-- December Special Offer Banner: Hot Pink (#FF7AB8) + Night (#090C12), 8.13:1 WCAG AAA contrast; hides automatically from 1 Jan 2027 Australia/Brisbane -->
-    <div id="dec-offer-banner" class="dec-offer-banner" role="region" aria-label="December Special offer">
-      <a href="https://soullabgymoffer.com/offer" class="dec-offer-link">
-        <span>December Special now on</span>
-        <span class="dec-offer-cta">Claim offer <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
     <slot />
     <script>
-      if (document.documentElement.classList.contains('dec-offer-expired')) {
-        document.getElementById('dec-offer-banner')?.remove();
-      }
       // Reveal-on-scroll for [data-reveal] elements
       const els = document.querySelectorAll('[data-reveal]');
       if (!('IntersectionObserver' in window)) els.forEach((e) => e.classList.add('is-in'));

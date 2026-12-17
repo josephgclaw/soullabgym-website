@@ -11,9 +11,8 @@ import { getAssetImage } from '../lib/images';
 
 const whatsOn = currentWhatsOn();
 
-const heroImg = getAssetImage('/photos/fresh/hero-head-kick.jpg');
-const coachImg = getAssetImage('/photos/fresh/coach-joe-ring.jpg');
-const reviewsBgImg = getAssetImage('/photos/fresh/testimonials-shadowboxing-bg.jpg');
+const heroImg = getAssetImage('/photos/joseph-gym-wall-colour.jpg');
+const coachImg = getAssetImage('/photos/about/joseph-smiling-portrait.jpg');
 
 const quickLinks = [
   {
@@ -54,12 +53,12 @@ const quickLinks = [
 ];
 
 const programs = [
-  { title: 'Adults Muay Thai & Boxing', body: 'Pads, technique, sparring and conditioning, six days a week. Beginners start at Level 1 and move up at their own pace.', image: getAssetImage('/photos/fresh/adults-padwork-kick.jpg'), alt: 'Student snapping a high kick into Thai pads during an adult Muay Thai class', pos: 'center 25%', href: '/timetable', cta: 'See the timetable' },
-  { title: 'Kids 4–10', body: 'Junior (4–6) and Senior (7–10) classes that build confidence, focus and respect, with belt gradings every term.', image: getAssetImage('/photos/kids-girl-hitting-pads.jpg'), alt: 'Young student throwing a punch onto focus mitts during a kids class at Soul Lab Gym', pos: 'center', href: '/kids', cta: 'Kids classes' },
-  { title: 'Teens 11–15', body: 'Real Muay Thai for teenagers: structure, fitness and a crew that has their back. Fighters pathway for those who want it.', image: getAssetImage('/photos/kids-teens-belts-group.jpg'), alt: 'Teens Muay Thai class standing together on the Soul Lab Gym mat', pos: 'center 35%', href: '/kids#teens', cta: 'Teens classes' },
-  { title: 'Fight Team', body: 'Invite-only fighters sessions, clinch, sparring and fight camps. Our fighters compete across Queensland and headline Battle at the Lab.', image: getAssetImage('/photos/fresh/fight-body-kick.jpg'), alt: 'Joseph Gabiola landing a body kick under arena lights during a Muay Thai bout', pos: 'center 25%', href: '#fighters', cta: 'Competitive type?' },
-  { title: 'Private Training', body: 'One-on-one with Joseph, WMO State Champion. Faster progress, your schedule, your goals. $50 a session.', image: getAssetImage('/photos/fresh/pt-joe-pads-kick.jpg'), alt: 'Head coach Joseph Gabiola catching a body kick on Thai pads during a one-on-one session', pos: 'center 25%', href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=home_program_card', cta: 'Book private training' },
-  { title: 'Recovery', body: 'Sauna and ice bath, purpose-built for recovery after hard sessions. Open to members and the public.', image: getAssetImage('/photos/recovery/sauna-and-icebath.jpg'), alt: 'Sauna and ice bath at Soul Lab Gym recovery centre', pos: 'center', href: '/recovery', cta: 'Recovery centre' },
+  { title: 'Adults Muay Thai & Boxing', body: 'Pads, technique, sparring and conditioning, six days a week. Beginners start at Level 1 and move up at their own pace.', image: getAssetImage('/photos/training-women-pad-work.jpg'), pos: 'center 30%', href: '/timetable', cta: 'See the timetable' },
+  { title: 'Kids 4–10', body: 'Junior (4–6) and Senior (7–10) classes that build confidence, focus and respect, with belt gradings every term.', image: getAssetImage('/photos/kids-girl-hitting-pads.jpg'), pos: 'center', href: '/kids', cta: 'Kids classes' },
+  { title: 'Teens 11–15', body: 'Real Muay Thai for teenagers: structure, fitness and a crew that has their back. Fighters pathway for those who want it.', image: getAssetImage('/photos/kids-teens-belts-group.jpg'), pos: 'center 35%', href: '/kids#teens', cta: 'Teens classes' },
+  { title: 'Fight Team', body: 'Invite-only fighters sessions, clinch, sparring and fight camps. Our fighters compete across Queensland and headline Battle at the Lab.', image: getAssetImage('/photos/fight-high-kick-under-lights.jpg'), pos: 'center', href: '#fighters', cta: 'Competitive type?' },
+  { title: 'Private Training', body: 'One-on-one with Joseph, WMO State Champion. Faster progress, your schedule, your goals. $50 a session.', image: getAssetImage('/photos/coach-pads.jpg'), pos: 'center', href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=home_program_card', cta: 'Book private training' },
+  { title: 'Recovery', body: 'Sauna and ice bath, purpose-built for recovery after hard sessions. Open to members and the public.', image: getAssetImage('/photos/recovery/sauna-and-icebath.jpg'), pos: 'center', href: '/recovery', cta: 'Recovery centre' },
 ];
 
 const reviews = [
@@ -107,14 +106,14 @@ const localBusinessJsonLd = {
       <div class="absolute inset-0">
         <Image
           src={heroImg}
-          alt="Coach Joseph Gabiola throwing a high head kick in the ring under arena lights"
+          alt="Soul Lab Gym Muay Thai Townsville"
           widths={[640, 1024, 1600]}
           sizes="100vw"
           format="webp"
           quality={80}
           loading="eager"
           fetchpriority="high"
-          class="w-full h-full object-cover object-[center_20%]"
+          class="w-full h-full object-cover object-top"
         />
       </div>
       <div class="home-hero-scrim absolute inset-0" aria-hidden="true"></div>
@@ -244,7 +243,7 @@ const localBusinessJsonLd = {
               <div class="program-img">
                 <Image
                   src={p.image}
-                  alt={p.alt}
+                  alt={p.title}
                   widths={[400, 640]}
                   sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 100vw"
                   format="webp"
@@ -273,9 +272,9 @@ const localBusinessJsonLd = {
     <FeatureBlock
       eyebrow="Kids & families"
       title="Confidence that lasts longer than the class"
-      image="/photos/fresh/kids-joe-hug.jpg"
-      imageAlt="Coach Joseph Gabiola smiling as two young Soul Lab Gym students hug in the ring wearing boxing gloves"
-      imagePosition="center 8%"
+      image="/photos/kids-coach-thumbsup.jpg"
+      imageAlt="Kids class with coach at Soul Lab Gym"
+      imagePosition="center 40%"
       href="/kids"
       cta="Kids & teens classes"
       theme="light"
@@ -290,9 +289,9 @@ const localBusinessJsonLd = {
       id="fighters"
       eyebrow="Fighters"
       title="Competitive type?"
-      image="/photos/fresh/sparring-body-kick.jpg"
-      imageAlt="Soul Lab Gym fighters sparring with a body kick over the Soul Lab floor mat"
-      imagePosition="center 35%"
+      image="/photos/fight-punch-exchange.jpg"
+      imageAlt="Soul Lab Gym fighter in the ring at Battle at the Lab"
+      imagePosition="center"
       href="/contact"
       cta="Ask about the fight team"
       secondaryHref="/timetable"
@@ -324,9 +323,8 @@ const localBusinessJsonLd = {
     <FeatureBlock
       eyebrow="Private training"
       title="One-on-one with the coach"
-      image="/photos/fresh/pt-joe-headkick.jpg"
-      imageAlt="Coach Joseph Gabiola throwing a head kick during a one-on-one pad session on the Soul Lab Gym mat"
-      imagePosition="center 30%"
+      image="/photos/coach-pads.jpg"
+      imageAlt="Private pad session at Soul Lab Gym"
       href="https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=home_feature"
       cta="Book private training"
       flip
@@ -345,7 +343,7 @@ const localBusinessJsonLd = {
             <div class="coach-img border border-slg-paper-line">
               <Image
                 src={coachImg}
-                alt="Head coach Joseph Gabiola directing from inside the ring at Soul Lab Gym"
+                alt="Joseph Gabiola, head coach at Soul Lab Gym"
                 widths={[480, 720]}
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 format="webp"
@@ -378,22 +376,8 @@ const localBusinessJsonLd = {
     </section>
 
     <!-- REVIEWS -->
-    <section class="relative overflow-hidden bg-slg-night border-t border-slg-line py-16 sm:py-20">
-      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <Image
-          src={reviewsBgImg}
-          alt=""
-          widths={[640, 1280]}
-          sizes="100vw"
-          format="webp"
-          quality={72}
-          loading="lazy"
-          decoding="async"
-          class="w-full h-full object-cover object-[left_center] opacity-25"
-        />
-        <div class="reviews-bg-scrim absolute inset-0"></div>
-      </div>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="bg-slg-night border-t border-slg-line py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10" data-reveal>
           <div>
             <p class="slg-label text-slg-sky mb-3">Reviews</p>
@@ -572,11 +556,8 @@ const localBusinessJsonLd = {
     display: flex;
     gap: 18px;
     padding: 24px;
-    background-color: rgba(16, 20, 28, 0.92);
+    background-color: var(--slg-surface);
     border: 1px solid var(--slg-line);
-  }
-  .reviews-bg-scrim {
-    background: linear-gradient(90deg, rgba(9, 12, 18, 0.78) 0%, rgba(9, 12, 18, 0.88) 45%, rgba(9, 12, 18, 0.95) 100%);
   }
 
   .map-wrap {

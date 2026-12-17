@@ -8,26 +8,10 @@ import { getAssetImage } from '../lib/images';
 
 const rawPhotos = [
   // Hero & Main
-  { src: '/photos/fresh/hero-head-kick.jpg', alt: 'Coach Joseph Gabiola throwing a high head kick in the ring under arena lights', title: 'Arena Head Kick', category: 'Featured' },
-  { src: '/photos/fresh/coach-joe-ring.jpg', alt: 'Head coach Joseph Gabiola directing from inside the ring at Soul Lab Gym', title: 'Coach Joseph in the Ring', category: 'Featured' },
   { src: '/photos/joseph-kids-hero.jpg', alt: 'Joseph with kids boxing', title: 'Joseph & Kids', category: 'Featured' },
-  { src: '/photos/fresh/gym-ring-sparring.jpg', alt: 'Muay Thai ring sparring inside the Soul Lab Gym training floor', title: 'SMAI Ring Sparring', category: 'Gym' },
   { src: '/photos/gym-wide-shot.jpg', alt: 'Wide gym shot', title: 'Gym View', category: 'Gym' },
 
   // Training & Classes
-  { src: '/photos/fresh/ring-sparring-kick.jpg', alt: 'Fighters trading a body kick inside the Soul Lab Gym ring', title: 'Ring Body Kick', category: 'Training' },
-  { src: '/photos/fresh/adults-padwork-kick.jpg', alt: 'Student snapping a high kick into Thai pads during an adult Muay Thai class', title: 'High Kick Pad Work', category: 'Training' },
-  { src: '/photos/fresh/student-fairtex-pads.jpg', alt: 'Soul Lab Gym student in club shorts and Fairtex gloves during pad work', title: 'Pad Work Focus', category: 'Training' },
-  { src: '/photos/fresh/womens-padwork-class.jpg', alt: 'Two women training boxing and Muay Thai pad work in class at Soul Lab Gym', title: "Women's Pad Work", category: 'Training' },
-  { src: '/photos/fresh/sparring-body-kick.jpg', alt: 'Soul Lab Gym fighters sparring with a body kick over the Soul Lab floor mat', title: 'Mat Sparring Kick', category: 'Training' },
-  { src: '/photos/fresh/womens-knee-pads.jpg', alt: 'Student throwing a knee strike into pink Yokkao Thai pads on the Soul Lab mat', title: 'Knee Pad Work', category: 'Training' },
-  { src: '/photos/fresh/padwork-knee-strike.jpg', alt: 'Muay Thai student landing a knee strike into yellow Thai pads', title: 'Dynamic Knee Strike', category: 'Training' },
-  { src: '/photos/fresh/coaching-demo-mat.jpg', alt: 'Coach Joseph Gabiola demonstrating punching technique on pads on the Soul Lab Gym mat', title: 'Live Technique Coaching', category: 'Training' },
-  { src: '/photos/fresh/pt-joe-headkick.jpg', alt: 'Coach Joseph Gabiola throwing a head kick during a one-on-one pad session on the Soul Lab Gym mat', title: 'One-on-One Head Kick', category: 'Training' },
-  { src: '/photos/fresh/pt-joe-pads-kick.jpg', alt: 'Head coach Joseph Gabiola catching a body kick on Thai pads during a one-on-one session', title: 'Private Pad Session', category: 'Training' },
-  { src: '/photos/fresh/pt-joe-body-kick.jpg', alt: 'Coach Joseph Gabiola holding Thai pads for a body kick on the Soul Lab Gym mat', title: 'Tiger Mat Pad Work', category: 'Training' },
-  { src: '/photos/fresh/bag-work-teep.jpg', alt: 'Student landing a front teep kick into a red Fairtex heavy bag', title: 'Heavy Bag Teep', category: 'Training' },
-  { src: '/photos/fresh/kick-shield-action.jpg', alt: 'Student landing a body kick into a red kick shield on the Soul Lab mat', title: 'Kick Shield Conditioning', category: 'Training' },
   { src: '/photos/coach-pads.jpg', alt: 'Coach pad work', title: 'Coaching', category: 'Training' },
   { src: '/photos/training-women-pad-work.jpg', alt: 'Women pad work sparring', title: 'Women Training', category: 'Training' },
   { src: '/photos/training-sparring-dramatic.jpg', alt: 'Sparring action', title: 'Sparring Action', category: 'Training' },
@@ -42,9 +26,6 @@ const rawPhotos = [
   { src: '/photos/champions-belts-4.jpg', alt: 'Champion portrait', title: 'Champion', category: 'Achievement' },
 
   // Kids Programs - Group Photos
-  { src: '/photos/fresh/kids-joe-hug.jpg', alt: 'Coach Joseph Gabiola smiling as two young Soul Lab Gym students hug in the ring wearing boxing gloves', title: 'Sportsmanship in the Ring', category: 'Kids' },
-  { src: '/photos/fresh/kids-joe-coaching-ring.jpg', alt: 'Head coach Joseph Gabiola encouraging a young student wearing full headgear and chest guard in the ring', title: 'Coach Encouragement', category: 'Kids' },
-  { src: '/photos/fresh/kids-supervised-clinch.jpg', alt: 'Coach Joseph Gabiola closely supervising two junior students clinching in full protective headgear and chest guards', title: 'Supervised Junior Clinch', category: 'Kids' },
   { src: '/photos/kids-guard-pose-group.jpg', alt: 'Kids class group guard pose', title: 'Kids Class Guard Pose', category: 'Kids' },
   { src: '/photos/kids-class-group-photo.jpg', alt: 'Kids class group photo', title: 'Class Photo', category: 'Kids' },
 
@@ -60,7 +41,6 @@ const rawPhotos = [
   { src: '/photos/kids-girl-guard-pose.jpg', alt: 'Girl guard pose', title: 'Guard Pose', category: 'Kids' },
 
   // Team & Community
-  { src: '/photos/fresh/community-adult-group.jpg', alt: 'Soul Lab Gym adult class community standing together on the tiger floor mat', title: 'Soul Lab Community', category: 'Community' },
   { src: '/photos/team-photo.jpg', alt: 'Soul Lab team', title: 'Team Photo', category: 'Community' },
   { src: '/photos/team-photo-2.jpg', alt: 'Team photo 2', title: 'Squad Goals', category: 'Community' },
   { src: '/photos/team-photo-3.jpg', alt: 'Team photo 3', title: 'Team Spirit', category: 'Community' },
@@ -78,10 +58,6 @@ const rawPhotos = [
   { src: '/photos/adult-mixed-class-2.jpg', alt: 'Adult mixed class 2', title: 'Adult Training', category: 'Training' },
 
   // Fight Night & Competitions
-  { src: '/photos/fresh/fight-night-bout.jpg', alt: 'Coach Joseph Gabiola refereeing two fighters in the ring at Soul Lab Gym Fight Night', title: 'In-House Fight Night', category: 'Fights' },
-  { src: '/photos/fresh/fight-body-kick.jpg', alt: 'Joseph Gabiola landing a body kick under arena lights during a Muay Thai bout', title: 'Arena Body Kick', category: 'Fights' },
-  { src: '/photos/fresh/fight-weighin-faceoff.jpg', alt: 'Joseph Gabiola facing off with his opponent at an official Muay Thai weigh-in', title: 'Official Weigh-In', category: 'Fights' },
-  { src: '/photos/fresh/joe-mongkhon-portrait.jpg', alt: 'Joseph Gabiola wearing a traditional Muay Thai Mongkhon under arena spotlights', title: 'Mongkhon Spotlight', category: 'Fights' },
   { src: '/photos/fight-high-kick-under-lights.jpg', alt: 'High kick under lights', title: 'High Kick', category: 'Fights' },
   { src: '/photos/fight-punch-exchange.jpg', alt: 'Fight night punch exchange', title: 'Punch Exchange', category: 'Fights' },
   { src: '/photos/fight-bw-rain-outdoor.jpg', alt: 'Fight in the rain outdoor', title: 'Rain Fight', category: 'Fights' },
