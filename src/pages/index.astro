@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import TrialCta from '../components/TrialCta.astro';
 import { currentWhatsOn } from '../data/whats-on';
+import heroHeadKick from '../assets/photos/fresh/hero-head-kick.jpg';
 import adultsPadworkKick from '../assets/photos/fresh/adults-padwork-kick.jpg';
 import ptJoePadsKick from '../assets/photos/fresh/pt-joe-pads-kick.jpg';
 import kidsJoeHug from '../assets/photos/fresh/kids-joe-hug.jpg';
@@ -64,36 +65,49 @@ const localBusinessJsonLd = {
   <Nav />
 
   <!-- HERO -->
-  <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="/photos/joseph-gym-wall-colour.jpg" alt="Soul Lab Gym Muay Thai Townsville" class="w-full h-full object-cover object-top" fetchpriority="high" />
+  <section class="hero-editorial relative bg-slg-dark overflow-hidden">
+    <div class="hero-media">
+      <img
+        src={heroHeadKick.src}
+        alt="Coach Joseph Gabiola throwing a high head kick in the ring under arena lights"
+        class="hero-photo"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
     </div>
-    <div class="absolute inset-0 bg-black/50"></div>
-    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slg-dark to-transparent"></div>
 
-    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
-      <div class="space-y-4 mb-6">
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl text-white uppercase leading-tight bg-slg-pink px-6 py-3 inline-block">
-          Townsville's
-        </h1>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl text-white uppercase leading-tight bg-slg-pink px-6 py-3 inline-block">
-          Muay Thai Home
-        </h1>
-        <div class="pt-5 space-y-3 flex flex-col items-center">
-          <h2 class="font-display text-3xl sm:text-4xl text-white border-2 border-white px-6 py-3 inline-block uppercase">For Families</h2>
-          <h2 class="font-display text-3xl sm:text-4xl text-white border-2 border-white px-6 py-3 inline-block uppercase">Fighters</h2>
-          <h2 class="font-display text-3xl sm:text-4xl text-white border-2 border-white px-6 py-3 inline-block uppercase">& Future Champions</h2>
+    <div class="hero-inner relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-end">
+        <div class="lg:col-span-8">
+          <p class="eyebrow hero-eyebrow mb-3 sm:mb-4">
+            <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+            West End, Townsville
+          </p>
+          <h1 class="hero-headline font-display uppercase text-white">
+            <span class="block">Townsville's</span>
+            <span class="block"><span class="text-slg-pink">Muay Thai</span> Home</span>
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 lg:justify-self-end lg:pb-2">
+          <ul class="hero-pillars font-display uppercase text-slg-bone" aria-label="Who trains at Soul Lab Gym">
+            <li>For Families</li>
+            <li>Fighters</li>
+            <li><span class="text-slg-pink">&amp;</span> Future Champions</li>
+          </ul>
         </div>
       </div>
 
-      <p class="text-white/85 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-        Muay Thai and boxing for kids, teens and adults in West End, Townsville. Six days a week, coached by a state champion. New members start with a free trial.
-      </p>
+      <div class="mt-6 sm:mt-8 pt-6 border-t border-white/15 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
+        <p class="text-white/80 text-base sm:text-[17px] max-w-xl leading-relaxed">
+          Muay Thai and boxing for kids, teens and adults in West End, Townsville. Six days a week, coached by a state champion. New members start with a free trial.
+        </p>
 
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href={OFFER} class="btn-pink">Claim Your Free Trial</a>
-        <a href="/timetable" class="btn-ghost">Class Timetable</a>
-        <a href="/prices" class="btn-ghost">Membership Prices</a>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0">
+          <a href={OFFER} class="btn-pink">Claim Your Free Trial</a>
+          <a href="/timetable" class="btn-ghost">Class Timetable</a>
+          <a href="/prices" class="btn-ghost">Membership Prices</a>
+        </div>
       </div>
     </div>
   </section>
@@ -192,7 +206,7 @@ const localBusinessJsonLd = {
     title="Confidence that lasts longer than the class"
     image={kidsJoeHug.src}
     imageAlt="Coach Joseph Gabiola smiling as two young Soul Lab Gym students hug in the ring wearing boxing gloves"
-    imagePosition="center 40%"
+    imagePosition="center 8%"
     href="/kids"
     cta="Kids & teens classes"
     theme="light"
@@ -337,6 +351,103 @@ const localBusinessJsonLd = {
 </Layout>
 
 <style>
+  .hero-editorial {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+  }
+  .hero-media {
+    position: relative;
+    height: 265px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 46% 14%;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(14, 14, 14, 0.25) 0%, rgba(14, 14, 14, 0.08) 40%, rgba(14, 14, 14, 0.72) 80%, #0E0E0E 100%);
+  }
+  .hero-inner {
+    margin-top: -42px;
+    padding-bottom: 36px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow-rule {
+    display: inline-block;
+    width: 28px;
+    height: 3px;
+    background: #EC4899;
+  }
+  .hero-headline {
+    font-size: clamp(2.85rem, 13vw, 3.85rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+  }
+  .hero-pillars {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 1.5rem;
+    line-height: 1.04;
+    letter-spacing: 0.06em;
+    border-left: 3px solid #EC4899;
+    padding-left: 14px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-editorial {
+      min-height: clamp(640px, 84vh, 840px);
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+    .hero-photo {
+      object-position: center 16%;
+    }
+    .hero-scrim {
+      background:
+        linear-gradient(90deg, rgba(14, 14, 14, 0.68) 0%, rgba(14, 14, 14, 0.22) 48%, rgba(14, 14, 14, 0.34) 100%),
+        linear-gradient(180deg, rgba(14, 14, 14, 0.26) 0%, rgba(14, 14, 14, 0.06) 34%, rgba(14, 14, 14, 0.8) 68%, #0E0E0E 100%);
+    }
+    .hero-inner {
+      margin-top: 0;
+      padding-top: 280px;
+      padding-bottom: 52px;
+    }
+    .hero-headline {
+      font-size: clamp(4.25rem, 7.6vw, 7rem);
+      line-height: 0.89;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-inner {
+      padding-top: 310px;
+      padding-bottom: 56px;
+    }
+    .hero-pillars {
+      font-size: 2rem;
+      line-height: 1.02;
+      padding-left: 20px;
+    }
+  }
+
   .whats-on { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.035); transition: border-color .15s, background .15s; }
   .whats-on:hover { border-color: rgba(236,72,153,.6); background: rgba(236,72,153,.06); }
   .whats-on-label { grid-row: 1 / span 2; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: #EC4899; border-radius: 999px; padding: 5px 9px; }
