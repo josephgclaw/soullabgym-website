@@ -49,6 +49,8 @@ const JUNIOR_RULES = [
 const heroImg = getAssetImage('/photos/batl-kick-crowd.jpg');
 const respectImg = getAssetImage('/photos/batl-respect-hug.jpg');
 const winnerImg = getAssetImage('/photos/batl-winner-hand-raised.jpg');
+const posterFallbackImg = getAssetImage('/photos/fresh/fight-night-bout.jpg');
+const closerImg = getAssetImage('/photos/fresh/fight-body-kick.jpg');
 const kidsRaisedImg = getAssetImage('/photos/batl-kids-hands-raised.jpg');
 const juniorsRaisedImg = getAssetImage('/photos/batl-juniors-hands-raised.jpg');
 
@@ -361,8 +363,8 @@ const STRIP = [
         <figure class="poster" data-reveal style="transition-delay:80ms">
           <div class="photo aspect-[4/5] max-w-[440px] mx-auto border border-slg-line">
             <Image
-              src={winnerImg}
-              alt="Fighter getting his hand raised at Battle at the Lab"
+              src={posterFallbackImg}
+              alt="Coach Joseph Gabiola refereeing two fighters in the ring at Soul Lab Gym Fight Night"
               widths={[440, 720]}
               sizes="(min-width: 1024px) 440px, 94vw"
               format="webp"
@@ -370,7 +372,7 @@ const STRIP = [
               loading="lazy"
               decoding="async"
               class="w-full h-full object-cover"
-              style="object-position:center 30%"
+              style="object-position:center 20%"
             />
           </div>
         </figure>
@@ -532,7 +534,7 @@ const STRIP = [
   <section class="closer">
     <div class="duo closer-photo" aria-hidden="true">
       <Image
-        src={winnerImg}
+        src={closerImg}
         alt=""
         widths={[640, 1024, 1400]}
         sizes="100vw"
@@ -541,7 +543,7 @@ const STRIP = [
         loading="lazy"
         decoding="async"
         class="w-full h-full object-cover"
-        style="object-position:center 30%"
+        style="object-position:center 25%"
       />
     </div>
     <div class="closer-fade" aria-hidden="true"></div>
