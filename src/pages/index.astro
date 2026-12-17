@@ -5,16 +5,22 @@ import Footer from '../components/Footer.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
 import TrialCta from '../components/TrialCta.astro';
 import { currentWhatsOn } from '../data/whats-on';
+import adultsPadworkKick from '../assets/photos/fresh/adults-padwork-kick.jpg';
+import ptJoePadsKick from '../assets/photos/fresh/pt-joe-pads-kick.jpg';
+import kidsJoeHug from '../assets/photos/fresh/kids-joe-hug.jpg';
+import sparringBodyKick from '../assets/photos/fresh/sparring-body-kick.jpg';
+import ptJoeHeadkick from '../assets/photos/fresh/pt-joe-headkick.jpg';
+import coachJoeRing from '../assets/photos/fresh/coach-joe-ring.jpg';
 
 const OFFER = 'https://soullabgymoffer.com/offer';
 const whatsOn = currentWhatsOn();
 
 const programs = [
-  { title: 'Adults Muay Thai & Boxing', body: 'Pads, technique, sparring and conditioning, six days a week. Beginners start at Level 1 and move up at their own pace.', image: '/photos/training-women-pad-work.jpg', pos: 'center 30%', href: '/timetable', cta: 'See the timetable' },
+  { title: 'Adults Muay Thai & Boxing', body: 'Pads, technique, sparring and conditioning, six days a week. Beginners start at Level 1 and move up at their own pace.', image: adultsPadworkKick.src, pos: 'center 30%', href: '/timetable', cta: 'See the timetable' },
   { title: 'Kids 4–10', body: 'Junior (4–6) and Senior (7–10) classes that build confidence, focus and respect — with belt gradings every term.', image: '/photos/kids-girl-hitting-pads.jpg', pos: 'center', href: '/kids', cta: 'Kids classes' },
   { title: 'Teens 11–15', body: 'Real Muay Thai for teenagers: structure, fitness and a crew that has their back. Fighters pathway for those who want it.', image: '/photos/kids-teens-belts-group.jpg', pos: 'center 35%', href: '/kids#teens', cta: 'Teens classes' },
   { title: 'Fight Team', body: 'Invite-only fighters sessions, clinch, sparring and fight camps. Our fighters compete across Queensland and headline Battle at the Lab.', image: '/photos/fight-high-kick-under-lights.jpg', pos: 'center', href: '#fighters', cta: 'Competitive type?' },
-  { title: 'Private Training', body: 'One-on-one with Joseph, WMO State Champion. Faster progress, your schedule, your goals. $50 a session.', image: '/photos/coach-pads.jpg', pos: 'center', href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=home_program_card', cta: 'Book private training' },
+  { title: 'Private Training', body: 'One-on-one with Joseph, WMO State Champion. Faster progress, your schedule, your goals. $50 a session.', image: ptJoePadsKick.src, pos: 'center', href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=home_program_card', cta: 'Book private training' },
   { title: 'Recovery', body: 'Sauna and ice bath, purpose-built for recovery after hard sessions. Open to members and the public.', image: '/photos/recovery/sauna-and-icebath.jpg', pos: 'center', href: '/recovery', cta: 'Recovery centre' },
 ];
 
@@ -184,8 +190,8 @@ const localBusinessJsonLd = {
   <FeatureBlock
     eyebrow="Kids & families"
     title="Confidence that lasts longer than the class"
-    image="/photos/kids-coach-thumbsup.jpg"
-    imageAlt="Kids class with coach at Soul Lab Gym"
+    image={kidsJoeHug.src}
+    imageAlt="Coach Joseph Gabiola smiling as two young Soul Lab Gym students hug in the ring wearing boxing gloves"
     imagePosition="center 40%"
     href="/kids"
     cta="Kids & teens classes"
@@ -200,8 +206,8 @@ const localBusinessJsonLd = {
     id="fighters"
     eyebrow="Fighters"
     title="Competitive type?"
-    image="/photos/fight-punch-exchange.jpg"
-    imageAlt="Soul Lab Gym fighter in the ring at Battle at the Lab"
+    image={sparringBodyKick.src}
+    imageAlt="Soul Lab Gym fighters sparring with a body kick over the Soul Lab floor mat"
     imagePosition="center"
     href="/contact"
     cta="Ask about the fight team"
@@ -231,8 +237,8 @@ const localBusinessJsonLd = {
   <FeatureBlock
     eyebrow="Private training"
     title="One-on-one with the coach"
-    image="/photos/coach-pads.jpg"
-    imageAlt="Private pad session at Soul Lab Gym"
+    image={ptJoeHeadkick.src}
+    imageAlt="Coach Joseph Gabiola throwing a head kick during a one-on-one pad session on the Soul Lab Gym mat"
     href="https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=home_feature"
     cta="Book private training"
     flip
@@ -246,7 +252,7 @@ const localBusinessJsonLd = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5" data-reveal>
-          <div class="coach-img"><img src="/photos/about/joseph-smiling-portrait.jpg" alt="Joseph Gabiola, head coach at Soul Lab Gym" loading="lazy" /></div>
+          <div class="coach-img"><img src={coachJoeRing.src} alt="Head coach Joseph Gabiola directing from inside the ring at Soul Lab Gym" loading="lazy" /></div>
         </div>
         <div class="lg:col-span-7" data-reveal style="transition-delay:90ms">
           <p class="eyebrow mb-3">Head coach</p>

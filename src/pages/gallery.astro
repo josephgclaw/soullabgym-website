@@ -2,13 +2,50 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import coachJoeRing from '../assets/photos/fresh/coach-joe-ring.jpg';
+import gymRingSparring from '../assets/photos/fresh/gym-ring-sparring.jpg';
+import ringSparringKick from '../assets/photos/fresh/ring-sparring-kick.jpg';
+import adultsPadworkKick from '../assets/photos/fresh/adults-padwork-kick.jpg';
+import studentFairtexPads from '../assets/photos/fresh/student-fairtex-pads.jpg';
+import womensPadworkClass from '../assets/photos/fresh/womens-padwork-class.jpg';
+import sparringBodyKick from '../assets/photos/fresh/sparring-body-kick.jpg';
+import womensKneePads from '../assets/photos/fresh/womens-knee-pads.jpg';
+import padworkKneeStrike from '../assets/photos/fresh/padwork-knee-strike.jpg';
+import coachingDemoMat from '../assets/photos/fresh/coaching-demo-mat.jpg';
+import ptJoeHeadkick from '../assets/photos/fresh/pt-joe-headkick.jpg';
+import ptJoePadsKick from '../assets/photos/fresh/pt-joe-pads-kick.jpg';
+import ptJoeBodyKick from '../assets/photos/fresh/pt-joe-body-kick.jpg';
+import bagWorkTeep from '../assets/photos/fresh/bag-work-teep.jpg';
+import kickShieldAction from '../assets/photos/fresh/kick-shield-action.jpg';
+import kidsJoeHug from '../assets/photos/fresh/kids-joe-hug.jpg';
+import kidsJoeCoachingRing from '../assets/photos/fresh/kids-joe-coaching-ring.jpg';
+import kidsSupervisedClinch from '../assets/photos/fresh/kids-supervised-clinch.jpg';
+import communityAdultGroup from '../assets/photos/fresh/community-adult-group.jpg';
+import fightNightBout from '../assets/photos/fresh/fight-night-bout.jpg';
+import fightWeighinFaceoff from '../assets/photos/fresh/fight-weighin-faceoff.jpg';
+import joeMongkhonPortrait from '../assets/photos/fresh/joe-mongkhon-portrait.jpg';
 
 const allPhotos = [
   // Hero & Main
+  { src: coachJoeRing.src, alt: 'Head coach Joseph Gabiola directing from inside the ring at Soul Lab Gym', title: 'Coach Joseph in the Ring', category: 'Featured' },
   { src: '/photos/joseph-kids-hero.jpg', alt: 'Joseph with kids boxing', title: 'Joseph & Kids', category: 'Featured' },
+  { src: gymRingSparring.src, alt: 'Muay Thai ring sparring inside the Soul Lab Gym training floor', title: 'SMAI Ring Sparring', category: 'Gym' },
   { src: '/photos/gym-wide-shot.jpg', alt: 'Wide gym shot', title: 'Gym View', category: 'Gym' },
   
   // Training & Classes
+  { src: ringSparringKick.src, alt: 'Fighters trading a body kick inside the Soul Lab Gym ring', title: 'Ring Body Kick', category: 'Training' },
+  { src: adultsPadworkKick.src, alt: 'Student snapping a high kick into Thai pads during an adult Muay Thai class', title: 'High Kick Pad Work', category: 'Training' },
+  { src: studentFairtexPads.src, alt: 'Soul Lab Gym student in club shorts and Fairtex gloves during pad work', title: 'Pad Work Focus', category: 'Training' },
+  { src: womensPadworkClass.src, alt: 'Two women training boxing and Muay Thai pad work in class at Soul Lab Gym', title: 'Women\'s Pad Work', category: 'Training' },
+  { src: sparringBodyKick.src, alt: 'Soul Lab Gym fighters sparring with a body kick over the Soul Lab floor mat', title: 'Mat Sparring Kick', category: 'Training' },
+  { src: womensKneePads.src, alt: 'Student throwing a knee strike into pink Yokkao Thai pads on the Soul Lab mat', title: 'Knee Pad Work', category: 'Training' },
+  { src: padworkKneeStrike.src, alt: 'Muay Thai student landing a knee strike into yellow Thai pads', title: 'Dynamic Knee Strike', category: 'Training' },
+  { src: coachingDemoMat.src, alt: 'Coach Joseph Gabiola demonstrating punching technique on pads on the Soul Lab Gym mat', title: 'Live Technique Coaching', category: 'Training' },
+  { src: ptJoeHeadkick.src, alt: 'Coach Joseph Gabiola throwing a head kick during a one-on-one pad session on the Soul Lab Gym mat', title: 'One-on-One Head Kick', category: 'Training' },
+  { src: ptJoePadsKick.src, alt: 'Head coach Joseph Gabiola catching a body kick on Thai pads during a one-on-one session', title: 'Private Pad Session', category: 'Training' },
+  { src: ptJoeBodyKick.src, alt: 'Coach Joseph Gabiola holding Thai pads for a body kick on the Soul Lab Gym mat', title: 'Tiger Mat Pad Work', category: 'Training' },
+  { src: bagWorkTeep.src, alt: 'Student landing a front teep kick into a red Fairtex heavy bag', title: 'Heavy Bag Teep', category: 'Training' },
+  { src: kickShieldAction.src, alt: 'Student landing a body kick into a red kick shield on the Soul Lab mat', title: 'Kick Shield Conditioning', category: 'Training' },
   { src: '/photos/coach-pads.jpg', alt: 'Coach pad work', title: 'Coaching', category: 'Training' },
   { src: '/photos/training-women-pad-work.jpg', alt: 'Women pad work sparring', title: 'Women Training', category: 'Training' },
   { src: '/photos/training-sparring-dramatic.jpg', alt: 'Sparring action', title: 'Sparring Action', category: 'Training' },
@@ -23,6 +60,9 @@ const allPhotos = [
   { src: '/photos/champions-belts-4.jpg', alt: 'Champion portrait', title: 'Champion', category: 'Achievement' },
   
   // Kids Programs - Group Photos
+  { src: kidsJoeHug.src, alt: 'Coach Joseph Gabiola smiling as two young Soul Lab Gym students hug in the ring wearing boxing gloves', title: 'Sportsmanship in the Ring', category: 'Kids' },
+  { src: kidsJoeCoachingRing.src, alt: 'Head coach Joseph Gabiola encouraging a young student wearing full headgear and chest guard in the ring', title: 'Coach Encouragement', category: 'Kids' },
+  { src: kidsSupervisedClinch.src, alt: 'Coach Joseph Gabiola closely supervising two junior students clinching in full protective headgear and chest guards', title: 'Supervised Junior Clinch', category: 'Kids' },
   { src: '/photos/kids-guard-pose-group.jpg', alt: 'Kids class group guard pose', title: 'Kids Class Guard Pose', category: 'Kids' },
   { src: '/photos/kids-class-group-photo.jpg', alt: 'Kids class group photo', title: 'Class Photo', category: 'Kids' },
   
@@ -38,6 +78,7 @@ const allPhotos = [
   { src: '/photos/kids-girl-guard-pose.jpg', alt: 'Girl guard pose', title: 'Guard Pose', category: 'Kids' },
   
   // Team & Community
+  { src: communityAdultGroup.src, alt: 'Soul Lab Gym adult class community standing together on the tiger floor mat', title: 'Soul Lab Community', category: 'Community' },
   { src: '/photos/team-photo.jpg', alt: 'Soul Lab team', title: 'Team Photo', category: 'Community' },
   { src: '/photos/team-photo-2.jpg', alt: 'Team photo 2', title: 'Squad Goals', category: 'Community' },
   { src: '/photos/team-photo-3.jpg', alt: 'Team photo 3', title: 'Team Spirit', category: 'Community' },
@@ -55,6 +96,9 @@ const allPhotos = [
   { src: '/photos/adult-mixed-class-2.jpg', alt: 'Adult mixed class 2', title: 'Adult Training', category: 'Training' },
   
   // Fight Night & Competitions
+  { src: fightNightBout.src, alt: 'Coach Joseph Gabiola refereeing two fighters in the ring at Soul Lab Gym Fight Night', title: 'In-House Fight Night', category: 'Fights' },
+  { src: fightWeighinFaceoff.src, alt: 'Joseph Gabiola facing off with his opponent at an official Muay Thai weigh-in', title: 'Official Weigh-In', category: 'Fights' },
+  { src: joeMongkhonPortrait.src, alt: 'Joseph Gabiola wearing a traditional Muay Thai Mongkhon under arena spotlights', title: 'Mongkhon Spotlight', category: 'Fights' },
   { src: '/photos/fight-high-kick-under-lights.jpg', alt: 'High kick under lights', title: 'High Kick', category: 'Fights' },
   { src: '/photos/fight-punch-exchange.jpg', alt: 'Fight night punch exchange', title: 'Punch Exchange', category: 'Fights' },
   { src: '/photos/fight-bw-rain-outdoor.jpg', alt: 'Fight in the rain outdoor', title: 'Rain Fight', category: 'Fights' },

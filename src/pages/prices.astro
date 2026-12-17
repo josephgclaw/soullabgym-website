@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
 import TrialCta from '../components/TrialCta.astro';
 import { GROUPS, CASUAL, FAMILY_DISCOUNT, TERMS, PRICES_ARE_PLACEHOLDER } from '../data/pricing';
+import studentFairtexPads from '../assets/photos/fresh/student-fairtex-pads.jpg';
 
 const OFFER = 'https://soullabgymoffer.com/offer';
 ---
@@ -19,8 +20,8 @@ const OFFER = 'https://soullabgymoffer.com/offer';
   <PageHero
     titleLines={['Membership', 'Prices']}
     eyebrow="No joining fee · No lock-in contracts"
-    image="/photos/kids-teens-belts-group.jpg"
-    imageAlt="Kids and teens with their grading belts at Soul Lab Gym"
+    image={studentFairtexPads.src}
+    imageAlt="Soul Lab Gym student in club shorts and Fairtex gloves during pad work"
     imagePosition="center 35%"
   />
 

@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Schedule from '../components/Schedule.astro';
 import PageHero from '../components/PageHero.astro';
 import TrialCta from '../components/TrialCta.astro';
+import communityAdultGroup from '../assets/photos/fresh/community-adult-group.jpg';
 ---
 
 <Layout
@@ -17,8 +18,8 @@ import TrialCta from '../components/TrialCta.astro';
   <PageHero
     titleLines={['Class', 'Timetable']}
     eyebrow="Monday to Saturday · Townsville"
-    image="/photos/adult-large-class-group.jpg"
-    imageAlt="Adults Muay Thai class at Soul Lab Gym"
+    image={communityAdultGroup.src}
+    imageAlt="Soul Lab Gym adult class community standing together on the tiger floor mat"
     imagePosition="center 30%"
   />
 

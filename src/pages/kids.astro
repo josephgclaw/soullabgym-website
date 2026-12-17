@@ -6,6 +6,8 @@ import PageHero from '../components/PageHero.astro';
 import TrialCta from '../components/TrialCta.astro';
 import { DAYS, SCHEDULE, formatTime } from '../data/schedule';
 import { GROUPS, FAMILY_DISCOUNT_SUMMARY } from '../data/pricing';
+import kidsJoeCoachingRing from '../assets/photos/fresh/kids-joe-coaching-ring.jpg';
+import kidsSupervisedClinch from '../assets/photos/fresh/kids-supervised-clinch.jpg';
 
 const OFFER = 'https://soullabgymoffer.com/offer';
 
@@ -96,8 +98,8 @@ const kids = GROUPS.find((g) => g.id === 'kids')!;
         </div>
       </div>
       <div class="lg:col-span-6 grid grid-cols-2 gap-4" data-reveal style="transition-delay:90ms">
-        <img src="/photos/kids-boy-raising-glove.jpg" alt="Young boy raising his glove" class="rounded-2xl w-full aspect-[4/5] object-cover" loading="lazy" />
-        <img src="/photos/kids-sparring-action.jpg" alt="Kids controlled sparring" class="rounded-2xl w-full aspect-[4/5] object-cover mt-8" loading="lazy" />
+        <img src={kidsJoeCoachingRing.src} alt="Head coach Joseph Gabiola encouraging a young student wearing full headgear and chest guard in the ring" class="rounded-2xl w-full aspect-[4/5] object-cover" loading="lazy" />
+        <img src={kidsSupervisedClinch.src} alt="Coach Joseph Gabiola closely supervising two junior students clinching in full protective headgear and chest guards" class="rounded-2xl w-full aspect-[4/5] object-cover mt-8" loading="lazy" />
       </div>
     </div>
   </section>
