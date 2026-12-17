@@ -23,7 +23,7 @@ export const GROUPS: PlanGroup[] = [
   {
     id: 'adults',
     title: 'Adults',
-    blurb: 'Muay Thai, boxing, pads, sparring and fighters sessions. 16+.',
+    blurb: 'Muay Thai, pads, sparring and fighters sessions. 16+.',
     plans: [
       { name: '2 classes a week', price: '$45', per: 'per week' },
       { name: '4 classes a week', price: '$52.50', per: 'per week' },
@@ -52,7 +52,7 @@ export const GROUPS: PlanGroup[] = [
 
 export const CASUAL: Plan[] = [
   { name: 'Casual visit', price: '$30', per: 'per class' },
-  { name: '10 class pass', price: '$250', per: 'one-off', note: 'No lock-in, use at your own pace' },
+  { name: '10 class pass', price: '$250', per: 'one-off', note: 'Use at your own pace' },
 ];
 
 // Matches the family discount sign at the gym (confirmed 12 Oct 2026).

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
+import GymPixel from '../components/GymPixel.astro';
 
 export interface Props {
   title: string;
@@ -21,6 +22,8 @@ const site = Astro.site ?? 'https://soullabgym.com';
 const ogImageUrl = new URL(ogImage, site).href;
 const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(canonicalPath, site).href;
+// fight.soullabgym.com (/fight) uses the Joseph PTs pixel only. Never load SLG Offer there.
+const includeGymPixel = !/^\/fight\/?$/.test(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -38,6 +41,7 @@ const canonicalUrl = new URL(canonicalPath, site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {includeGymPixel && <GymPixel />}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N95Q3GMLXH"></script>
     <script>

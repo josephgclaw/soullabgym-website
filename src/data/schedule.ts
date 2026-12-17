@@ -57,7 +57,7 @@ export const SCHEDULE: Record<DayName, Session[]> = {
     { time: '08:00', name: 'Junior Kids',          level: 'kids',         note: '4–6 yrs' },
     { time: '08:45', name: 'Senior Kids',          level: 'kids',         note: '7–10 yrs' },
     { time: '09:30', name: 'Pads & Technique',     level: 'all',          note: 'Level 1–2 · Teens & Adults' },
-    { time: '10:30', name: 'Open Sparring',        level: 'intermediate', note: 'Boxing & Muay Thai' },
+    { time: '10:30', name: 'Open Sparring',        level: 'intermediate', note: 'Muay Thai' },
   ],
   Sunday: [],
 };
