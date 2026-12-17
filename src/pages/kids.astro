@@ -10,6 +10,8 @@ import { GROUPS, FAMILY_DISCOUNT_SUMMARY } from '../data/pricing';
 import { TRIAL_OFFER } from '../data/trial';
 import { getAssetImage } from '../lib/images';
 
+const OFFER = 'https://soullabgymoffer.com/offer';
+
 // Pull each kids class's days + time straight from the timetable data.
 function sessionsFor(name: string) {
   const out: { day: string; time: string }[] = [];
@@ -125,7 +127,7 @@ const kidsSparImg = getAssetImage('/photos/kids-sparring-action.jpg');
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3 justify-center mt-12" data-reveal>
-        <a href="/book-trial" class="btn-pink">Book {TRIAL_OFFER}</a>
+        <a href={OFFER} class="btn-pink">Book {TRIAL_OFFER}</a>
         <a href="/timetable" class="btn-ghost">Full timetable</a>
       </div>
     </div>

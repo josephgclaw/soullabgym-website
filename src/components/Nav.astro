@@ -24,6 +24,7 @@ const moreLinks = [
   { href: '/testimonials', label: 'Reviews' },
 ];
 
+const OFFER = 'https://soullabgymoffer.com/offer';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => currentPath === href;
 ---
@@ -34,7 +35,7 @@ const isActive = (href: string) => currentPath === href;
   <!-- Announcement Bar: Sky Blue bg with Night text (8.95:1 WCAG AA/AAA), fixed height to prevent font-load CLS -->
   <div class="bg-slg-sky text-slg-night h-9 px-3 flex items-center justify-center text-center font-label font-semibold text-xs sm:text-[13px] uppercase tracking-[0.12em] sm:tracking-[0.2em] whitespace-nowrap overflow-hidden">
     <span class="hidden sm:inline">New to Soul Lab? Start with {TRIAL_OFFER}.</span><span class="sm:hidden">Start with {TRIAL_OFFER}.</span>
-    <a href="/book-trial" class="ml-2 underline underline-offset-4 decoration-2 font-bold hover:opacity-80 whitespace-nowrap">Book now →</a>
+    <a href={OFFER} class="ml-2 underline underline-offset-4 decoration-2 font-bold hover:opacity-80 whitespace-nowrap">Book now →</a>
   </div>
 
   <nav class="site-nav relative bg-slg-night border-b border-slg-line" aria-label="Main">
@@ -70,7 +71,7 @@ const isActive = (href: string) => currentPath === href;
         <!-- Desktop: member login + single strong primary CTA -->
         <div class="hidden lg:flex items-center gap-3 shrink-0">
           <a href="https://slg.gymdesk.com/login" class="nav-login">Login</a>
-          <a href="/book-trial" class="nav-btn nav-btn-primary">
+          <a href={OFFER} class="nav-btn nav-btn-primary">
             Free Trial
             <span aria-hidden="true">→</span>
           </a>
@@ -78,7 +79,7 @@ const isActive = (href: string) => currentPath === href;
 
         <!-- Mobile / Tablet: quick trial button + accessible menu toggle -->
         <div class="lg:hidden flex items-center gap-2">
-          <a href="/book-trial" class="nav-btn nav-btn-primary nav-btn-sm">Free Trial</a>
+          <a href={OFFER} class="nav-btn nav-btn-primary nav-btn-sm">Free Trial</a>
           <button
             id="mobile-menu-btn"
             type="button"
@@ -101,7 +102,7 @@ const isActive = (href: string) => currentPath === href;
     <!-- Mobile Menu (positioned overlay so opening causes zero layout shift) -->
     <div id="mobile-menu" class="mobile-menu lg:hidden bg-slg-night border-t border-b border-slg-line" hidden>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
-        <a href="/book-trial" class="nav-btn nav-btn-primary justify-center py-3.5 text-sm w-full">
+        <a href={OFFER} class="nav-btn nav-btn-primary justify-center py-3.5 text-sm w-full">
           Book your {TRIAL_OFFER} →
         </a>
 

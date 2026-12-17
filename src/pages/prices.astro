@@ -6,6 +6,8 @@ import PageHero from '../components/PageHero.astro';
 import TrialCta from '../components/TrialCta.astro';
 import { GROUPS, CASUAL, FAMILY_DISCOUNT, TERMS, PRICES_ARE_PLACEHOLDER } from '../data/pricing';
 import { TRIAL_OFFER } from '../data/trial';
+
+const OFFER = 'https://soullabgymoffer.com/offer';
 ---
 
 <Layout
@@ -62,7 +64,7 @@ import { TRIAL_OFFER } from '../data/trial';
                     <span class="plan-per">{p.per}</span>
                   </div>
                   {p.note && <p class="text-slg-muted text-sm mt-2">{p.note}</p>}
-                  <a href="/book-trial" class:list={['plan-btn', p.featured ? 'btn-pink' : 'btn-ghost']}>
+                  <a href={OFFER} class:list={['plan-btn', p.featured ? 'btn-pink' : 'btn-ghost']}>
                     Start with a free trial
                   </a>
                 </div>
