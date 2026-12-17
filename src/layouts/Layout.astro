@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 import GymPixel from '../components/GymPixel.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
 
 export interface Props {
   title: string;
@@ -9,6 +10,8 @@ export interface Props {
   ogImage?: string;
   /** 'dark' gives the whole page a black background (timetable, prices). */
   theme?: 'light' | 'dark';
+  /** Show the sticky mobile action bar (defaults to true on all pages except /fight). */
+  showMobileBar?: boolean;
 }
 
 const {
@@ -16,14 +19,17 @@ const {
   description = "Soul Lab Gym — Townsville's Muay Thai Home for Families, Fighters & Future Champions. Train with WMO state champion Joseph Gabiola.",
   ogImage = '/og-image.jpg',
   theme = 'light',
+  showMobileBar: showMobileBarProp,
 } = Astro.props;
 
 const site = Astro.site ?? 'https://soullabgym.com';
 const ogImageUrl = new URL(ogImage, site).href;
 const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(canonicalPath, site).href;
+const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 // fight.soullabgym.com (/fight) uses the Joseph PTs pixel only. Never load SLG Offer there.
-const includeGymPixel = !/^\/fight\/?$/.test(Astro.url.pathname);
+const includeGymPixel = normalizedPath !== '/fight';
+const showMobileBar = showMobileBarProp ?? normalizedPath !== '/fight';
 ---
 
 <!doctype html>
@@ -65,8 +71,9 @@ const includeGymPixel = !/^\/fight\/?$/.test(Astro.url.pathname);
     </script>
 
   </head>
-  <body class={`min-h-screen ${theme === 'dark' ? 'bg-slg-dark text-slg-text-light' : 'bg-slg-bone text-slg-text-dark'}`}>
+  <body class={`min-h-screen ${theme === 'dark' ? 'bg-slg-dark text-slg-text-light' : 'bg-slg-bone text-slg-text-dark'}${showMobileBar ? ' has-mobile-bar' : ''}`}>
     <slot />
+    {showMobileBar && <MobileActionBar />}
     <script>
       // Reveal-on-scroll for [data-reveal] elements
       const els = document.querySelectorAll('[data-reveal]');
