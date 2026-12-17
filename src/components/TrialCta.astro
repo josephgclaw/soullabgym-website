@@ -1,31 +1,26 @@
 ---
-import { TRIAL_OFFER } from '../data/trial';
-
 /**
- * <TrialCta /> — high-contrast Hot Pink closing CTA band with Night text (8.13:1 WCAG AA/AAA).
+ * <TrialCta /> — the closing funnel block used on the timetable and prices pages.
+ * Pink band, one message, one button, two quiet links.
  */
 ---
-<section class="bg-slg-pink text-slg-night border-t border-slg-line py-20 sm:py-24">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-reveal>
-    <p class="font-label font-semibold text-slg-night text-xs uppercase tracking-[0.34em] mb-4">
-      New members · West End, Townsville
-    </p>
-    <h2 class="slg-headline text-5xl sm:text-7xl text-slg-night leading-[0.94] mb-5">
-      Start with {TRIAL_OFFER}
+<section class="relative bg-slg-pink overflow-hidden py-20 sm:py-24">
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-reveal>
+    <p class="text-white/85 text-xs font-bold uppercase tracking-[0.22em] mb-4">New members</p>
+    <h2 class="font-display text-5xl sm:text-7xl uppercase text-white leading-[.92] mb-5">
+      Start with a<br class="sm:hidden" /> free trial
     </h2>
-    <span class="slg-bar-ink w-32 sm:w-44 mx-auto mb-6" aria-hidden="true"></span>
-    <p class="text-slg-night text-lg max-w-xl mx-auto mb-9 leading-relaxed font-medium">
-      No contracts, no pressure. Turn up and give it a go. Loaner gear provided.
+    <p class="text-white/90 text-lg max-w-xl mx-auto mb-9 leading-relaxed">
+      No contracts, no pressure — just turn up and give it a go.
     </p>
-    <a href="https://soullabgymoffer.com/offer" class="btn-dark">
-      Book your {TRIAL_OFFER} →
+    <a
+      href="https://soullabgymoffer.com/offer"
+      class="inline-block bg-slg-dark hover:bg-black text-white font-bold text-sm uppercase tracking-widest px-10 py-5 rounded-full transition-all hover:-translate-y-0.5 shadow-[0_14px_40px_-12px_rgba(0,0,0,.6)]"
+    >
+      Claim Your Free Trial →
     </a>
-    <p class="text-slg-night text-sm mt-7 font-medium flex flex-wrap justify-center items-center gap-x-3 gap-y-2">
-      <a href="/timetable" class="underline underline-offset-4 decoration-2 font-semibold hover:opacity-80">View timetable</a>
-      <span class="opacity-70" aria-hidden="true">|</span>
-      <a href="/contact" class="underline underline-offset-4 decoration-2 font-semibold hover:opacity-80">Contact us</a>
-      <span class="opacity-70" aria-hidden="true">|</span>
-      <a href="https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=trial_band" class="underline underline-offset-4 decoration-2 font-semibold hover:opacity-80">Book private training</a>
+    <p class="text-white/75 text-sm mt-7">
+      Questions? <a href="/contact" class="underline underline-offset-2 font-semibold text-white">Contact us</a> or <a href="https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=trial_band" class="underline underline-offset-2 font-semibold text-white">book private training</a>.
     </p>
   </div>
 </section>

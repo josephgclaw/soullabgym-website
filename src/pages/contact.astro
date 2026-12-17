@@ -1,11 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import TrialCta from '../components/TrialCta.astro';
 import { DAYS, SCHEDULE, formatTime, groupByTime } from '../data/schedule';
-import { getAssetImage } from '../lib/images';
 
 const classTimes = DAYS.map((day) => {
   const times = groupByTime(SCHEDULE[day]).map((group) => {
@@ -14,121 +11,98 @@ const classTimes = DAYS.map((day) => {
   });
   return { day, summary: times.length > 0 ? times.join(', ') : 'Closed' };
 });
-
-const contactPhotos = [
-  { src: getAssetImage('/photos/gym-wide-shot.jpg'), alt: 'Soul Lab Gym training floor' },
-  { src: getAssetImage('/photos/joseph-kids-hero.jpg'), alt: 'Joseph coaching a young student' },
-  { src: getAssetImage('/photos/team-photo.jpg'), alt: 'Soul Lab Gym team' },
-  { src: getAssetImage('/photos/kids-with-coach.jpg'), alt: 'Kids class with coach' },
-];
 ---
 
 <Layout
-  title="Contact | Soul Lab Gym"
+  title="Contact — Soul Lab Gym"
   description="Get in touch with Soul Lab Gym. Call, email, or visit us at 2/70 Ingham Road, West End, Townsville QLD."
 >
   <Nav />
 
-  <main id="main-content">
   <!-- PAGE HEADER -->
-  <section class="slg-hero-glow border-b border-slg-line py-20 sm:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="slg-label text-slg-sky mb-4">Contact Us</p>
-      <h1 class="slg-headline text-6xl sm:text-7xl lg:text-8xl text-slg-bone mb-5">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="inline-block text-xs font-bold uppercase px-3 py-1 mb-6 bg-slg-pink text-white">Contact Us</div>
+      <h1 class="text-5xl sm:text-6xl font-display uppercase mb-6">
         Get In Touch
       </h1>
-      <span class="slg-bar w-36 sm:w-48 mb-6" aria-hidden="true"></span>
-      <p class="text-slg-body text-lg leading-relaxed max-w-2xl">
-        We're here to help. Questions about our programs, booking a trial, or just want to say hi? Reach out any time.
+      <p class="text-lg leading-relaxed max-w-2xl">
+        We're here to help. Questions about our programs, booking a trial, or just want to say hi? Contact us.
       </p>
     </div>
   </section>
 
   <!-- CONTACT DETAILS -->
-  <section class="py-16 sm:py-20 bg-slg-night">
+  <section class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <!-- Info -->
         <div>
-          <h2 class="slg-headline text-4xl text-slg-bone mb-8">Soul Lab Gym</h2>
-
-          <div class="divide-y divide-slg-line border-y border-slg-line">
-            <div class="py-6 flex gap-4">
-              <span class="w-1.5 self-stretch bg-slg-sky shrink-0" aria-hidden="true"></span>
-              <div>
-                <h3 class="slg-label text-slg-sky mb-2">Location</h3>
-                <p class="text-slg-bone text-lg">
-                  2/70 Ingham Road<br />
-                  West End, QLD 4810<br />
-                  Australia
-                </p>
-              </div>
+          <h2 class="text-3xl font-display uppercase text-slg-text-dark mb-8">Soul Lab Gym</h2>
+          
+          <div class="space-y-8">
+            <div>
+              <h3 class="text-slg-pink font-bold text-lg mb-2">Location</h3>
+              <p class="text-slg-text-dark text-lg">
+                2/70 Ingham Road<br />
+                West End, QLD 4810<br />
+                Australia
+              </p>
             </div>
 
-            <div class="py-6 flex gap-4">
-              <span class="w-1.5 self-stretch bg-slg-pink shrink-0" aria-hidden="true"></span>
-              <div>
-                <h3 class="slg-label text-slg-pink mb-2">Phone</h3>
-                <p class="text-lg">
-                  <a href="tel:0432558304" class="text-slg-bone hover:text-slg-sky transition-colors font-medium">0432 558 304</a>
-                </p>
-              </div>
+            <div>
+              <h3 class="text-slg-pink font-bold text-lg mb-2">Phone</h3>
+              <p class="text-lg">
+                <a href="tel:0432558304" class="text-slg-text-dark hover:text-slg-pink transition-colors">0432 558 304</a>
+              </p>
             </div>
 
-            <div class="py-6 flex gap-4">
-              <span class="w-1.5 self-stretch bg-slg-sky shrink-0" aria-hidden="true"></span>
-              <div>
-                <h3 class="slg-label text-slg-sky mb-2">Email</h3>
-                <p class="text-lg">
-                  <a href="mailto:soullabgym@gmail.com" class="text-slg-bone hover:text-slg-sky transition-colors font-medium">soullabgym@gmail.com</a>
-                </p>
-              </div>
+            <div>
+              <h3 class="text-slg-pink font-bold text-lg mb-2">Email</h3>
+              <p class="text-lg">
+                <a href="mailto:soullabgym@gmail.com" class="text-slg-text-dark hover:text-slg-pink transition-colors">soullabgym@gmail.com</a>
+              </p>
             </div>
 
-            <div class="py-6 flex gap-4">
-              <span class="w-1.5 self-stretch bg-slg-pink shrink-0" aria-hidden="true"></span>
-              <div class="flex-1">
-                <h3 class="slg-label text-slg-pink mb-3">Class Times</h3>
-                <ul class="text-slg-body text-base space-y-1.5">
-                  {classTimes.map(({ day, summary }) => (
-                    <li>
-                      <span class="font-semibold text-slg-bone">{day}:</span> {summary}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div>
+              <h3 class="text-slg-pink font-bold text-lg mb-2">Class times</h3>
+              <ul class="text-slg-text-dark text-lg space-y-1">
+                {classTimes.map(({ day, summary }) => (
+                  <li>
+                    <span class="font-semibold">{day}:</span> {summary}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3 mt-8">
-            <a href="https://www.google.com/maps/search/?api=1&query=Soul+Lab+Gym+2%2F70+Ingham+Road+West+End+QLD+4810" target="_blank" rel="noopener" class="btn-primary">Get Directions</a>
-            <a href="/timetable" class="btn-ghost">View Timetable</a>
           </div>
         </div>
 
         <!-- Photos -->
         <div class="grid grid-cols-2 gap-4">
-          {contactPhotos.map((photo) => (
-            <div class="overflow-hidden aspect-[4/3] border border-slg-line bg-slg-surface">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                widths={[360, 560]}
-                sizes="(min-width: 1024px) 24vw, 48vw"
-                format="webp"
-                quality={80}
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover"
-              />
-            </div>
-          ))}
+          <img src="/photos/gym-wide-shot.jpg" alt="Gym" class="w-full h-48 object-cover" />
+          <img src="/photos/joseph-kids-hero.jpg" alt="Joseph coaching" class="w-full h-48 object-cover" />
+          <img src="/photos/team-photo.jpg" alt="Team" class="w-full h-48 object-cover" />
+          <img src="/photos/kids-with-coach.jpg" alt="Kids with coach" class="w-full h-48 object-cover" />
         </div>
       </div>
     </div>
   </section>
 
-  <TrialCta />
-  </main>
+  <!-- FREE TRIAL CTA -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-display uppercase text-white mb-6">Ready to Train?</h2>
+      <p class="text-lg mb-8 max-w-2xl mx-auto">
+        Start your free trial today. No commitment, no credit card.
+      </p>
+      <a
+        href="https://soullabgymoffer.com/offer"
+        class="inline-block bg-slg-pink hover:bg-slg-pink-hover text-white font-bold text-sm uppercase tracking-wide px-8 py-4 transition-colors"
+      >
+        Claim Your Free Trial
+      </a>
+    </div>
+  </section>
 
   <Footer />
 </Layout>

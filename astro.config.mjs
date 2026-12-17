@@ -8,7 +8,7 @@ export default defineConfig({
   site: 'https://soullabgym.com',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/stand-strong') && !page.includes('/404'),
+      filter: (page) => !page.includes('/stand-strong'),
     }),
   ],
   vite: {

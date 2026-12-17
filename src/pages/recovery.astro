@@ -1,12 +1,9 @@
 ---
-import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import TrialCta from '../components/TrialCta.astro';
-import { getAssetImage } from '../lib/images';
 
-const rawRecoveryPhotos = [
+const recoveryPhotos = [
   // Sauna
   { src: '/photos/recovery/sauna-exterior.jpg', alt: 'Exterior view of the sauna building', title: 'Sauna Exterior' },
   { src: '/photos/recovery/sauna-interior.jpg', alt: 'Interior of the sauna showing traditional volcanic rocks', title: 'Sauna Interior' },
@@ -31,211 +28,182 @@ const rawRecoveryPhotos = [
   { src: '/photos/recovery/recovery-shelf-green-hat.jpg', alt: 'Recovery studio accessories shelf including traditional green sauna hat, Ganesha statue and other decor', title: 'Recovery Studio Details' },
   { src: '/photos/recovery/recovery-shelf-sauna-hat.jpg', alt: 'Recovery studio shelf with sauna hat and decor', title: 'Recovery Shelf' },
 ];
-
-const heroImg = getAssetImage('/photos/recovery/sauna-and-icebath.jpg');
-
-const resolvedRecoveryPhotos = await Promise.all(
-  rawRecoveryPhotos.map(async (photo) => {
-    const asset = getAssetImage(photo.src);
-    const full = await getImage({
-      src: asset,
-      width: Math.min(asset.width, 1400),
-      format: 'webp',
-      quality: 84,
-    });
-    return { ...photo, asset, fullSrc: full.src };
-  })
-);
-
-const lightboxRecoveryPhotos = resolvedRecoveryPhotos.map(({ fullSrc, alt, title }) => ({
-  src: fullSrc,
-  alt,
-  title,
-}));
 ---
 
 <Layout
-  title="Soul Lab Recovery | Sauna & Ice Bath in Townsville"
-  description="Sauna and ice bath recovery facility at Soul Lab Gym, Townsville. Purpose-built for serious recovery."
+  title="Soul Lab Recovery — Sauna & Ice Bath in Townsville"
+  description="Premium sauna and ice bath recovery facility at Soul Lab Gym, Townsville. Purpose-built for serious recovery."
 >
   <Nav />
 
-  <main id="main-content">
   <!-- HERO -->
-  <section class="relative min-h-[75vh] flex items-center justify-center overflow-hidden border-b border-slg-line">
+  <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
     <div class="absolute inset-0">
-      <Image
-        src={heroImg}
-        alt="Full recovery facility overview"
-        widths={[640, 1024, 1600]}
-        sizes="100vw"
-        format="webp"
-        quality={80}
-        loading="eager"
-        fetchpriority="high"
+      <img 
+        src="/photos/recovery/sauna-and-icebath.jpg" 
+        alt="Full recovery facility overview" 
         class="w-full h-full object-cover"
       />
-      <div class="recovery-hero-scrim absolute inset-0" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50"></div>
     </div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 sm:py-28">
-      <p class="slg-label text-slg-sky mb-4">Recovery Services · Soul Lab Gym</p>
-      <h1 class="slg-headline text-6xl sm:text-7xl lg:text-8xl text-slg-bone mb-5">
-        Recover Faster.<br />Feel Better.
+    
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+      <div class="inline-block bg-slg-pink text-white text-xs font-semibold uppercase tracking-widest px-4 py-2 mb-6">
+        Recovery Services • Soul Lab Gym
+      </div>
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display uppercase text-white mb-6">
+        Recover Faster.<br>
+        Feel Better.
       </h1>
-      <span class="slg-bar w-36 sm:w-48 mx-auto mb-6" aria-hidden="true"></span>
-      <p class="text-lg sm:text-xl text-slg-body mb-9 max-w-2xl mx-auto">
-        Sauna and ice bath recovery services in Townsville. Open to members and the public.
+      <p class="text-xl text-white/90 font-medium mb-8 max-w-2xl mx-auto">
+        Premium sauna and ice bath recovery services in Townsville.
       </p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="#facility" class="btn-primary">View the Facility</a>
-        <a href="/contact" class="btn-ghost">Ask About Sessions</a>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="#facility"
+          class="bg-slg-bone/95 hover:bg-slg-bone font-display uppercase font-bold text-base px-8 py-4 transition-all border border-white/30 shadow"
+        >
+          View the Facility
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- OUR RECOVERY STUDIO -->
-  <section id="facility" class="py-20 bg-slg-night border-b border-slg-line">
+  <!-- OUR RECOVERY STUDIO - All 14 photos -->
+  <section id="facility" class="py-20 bg-slg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <p class="slg-label text-slg-sky mb-3">Our Recovery Studio</p>
-        <h2 class="slg-headline text-5xl sm:text-6xl text-slg-bone mb-4">Purpose-Built for Real Results</h2>
-        <p class="text-lg text-slg-body max-w-2xl mx-auto">
-          Clean, private and fully equipped. Everything you need for serious recovery: sauna heat, ice-cold contrast and calm.
+        <div class="inline-block bg-slg-pink text-white text-xs font-semibold uppercase tracking-widest px-4 py-2 mb-3">
+          Our Recovery Studio
+        </div>
+        <h2 class="text-4xl font-display uppercase text-slg-text-dark mb-4">Purpose-Built for Real Results</h2>
+        <p class="text-lg text-slg-text-dark max-w-2xl mx-auto">
+          Clean, private, and fully equipped. Everything you need for serious recovery — sauna heat, ice-cold contrast, and calm.
         </p>
       </div>
 
-      <!-- DESKTOP GRID -->
-      <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {resolvedRecoveryPhotos.map((photo, idx) => (
-          <button
-            type="button"
-            class="recovery-photo-trigger group relative block w-full text-left overflow-hidden aspect-[4/3] cursor-pointer border border-slg-line hover:border-slg-sky bg-slg-surface transition-colors"
-            data-index={idx}
-            aria-label={`View ${photo.title}`}
+      <!-- DESKTOP GRID (hidden on mobile) -->
+      <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {recoveryPhotos.map((photo, idx) => (
+          <div 
+            class="group relative overflow-hidden rounded-none aspect-[4/3] cursor-pointer border-2 border-gray-200 hover:border-slg-pink shadow-sm hover:shadow-lg transition-all"
+            onclick={`openPhotoLightbox(${idx})`}
           >
-            <Image
-              src={photo.asset}
-              alt={photo.alt}
-              widths={[400, 640]}
-              sizes="(min-width: 1024px) 31vw, 47vw"
-              format="webp"
-              quality={78}
+            <img 
+              src={photo.src} 
+              alt={photo.alt} 
               loading="lazy"
-              decoding="async"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-slg-night/80 via-slg-night/10 to-transparent" aria-hidden="true"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-4" aria-hidden="true">
-              <span class="slg-headline text-2xl text-slg-bone block">{photo.title}</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg drop-shadow">{photo.title}</p>
             </div>
-          </button>
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <span class="bg-slg-bone/90 px-3 py-1 rounded text-xs font-bold font-display uppercase shadow">View larger</span>
+            </div>
+          </div>
         ))}
       </div>
 
-      <!-- MOBILE CAROUSEL -->
+      <!-- MOBILE CAROUSEL (hidden on md+) -->
       <div class="md:hidden relative">
         <div
           id="mobile-carousel"
           class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-4 -mx-4 px-4"
           style="-webkit-overflow-scrolling: touch; scrollbar-width: none;"
         >
-          {resolvedRecoveryPhotos.map((photo, idx) => (
-            <button
-              type="button"
-              class="recovery-photo-trigger snap-start shrink-0 w-[85vw] max-w-sm relative block text-left overflow-hidden aspect-[4/3] cursor-pointer border border-slg-line bg-slg-surface"
-              data-index={idx}
-              aria-label={`View ${photo.title}`}
+          {recoveryPhotos.map((photo, idx) => (
+            <div
+              class="snap-start shrink-0 w-[85vw] max-w-sm relative overflow-hidden rounded-none aspect-[4/3] cursor-pointer border-2 border-gray-200 shadow-sm"
+              onclick={`openPhotoLightbox(${idx})`}
             >
-              <Image
-                src={photo.asset}
+              <img
+                src={photo.src}
                 alt={photo.alt}
-                widths={[400, 640]}
-                sizes="85vw"
-                format="webp"
-                quality={78}
                 loading="lazy"
-                decoding="async"
                 class="w-full h-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-slg-night/80 via-slg-night/10 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
               <div class="absolute bottom-0 left-0 right-0 p-4">
-                <p class="slg-headline text-2xl text-slg-bone">{photo.title}</p>
+                <p class="text-white font-semibold text-lg drop-shadow">{photo.title}</p>
               </div>
-            </button>
+            </div>
           ))}
         </div>
 
+        <!-- Scroll indicators / dots -->
         <div class="flex justify-center gap-2 mt-4 flex-wrap">
-          {resolvedRecoveryPhotos.map((_, idx) => (
+          {recoveryPhotos.map((_, idx) => (
             <button
-              type="button"
-              class="carousel-dot w-3 h-1.5 bg-slg-line hover:bg-slg-sky transition-colors cursor-pointer"
-              data-slide={idx}
+              class="carousel-dot w-2.5 h-2.5 rounded-full bg-gray-300 hover:bg-slg-pink transition-colors"
+              onclick={`document.getElementById('mobile-carousel').children[${idx}].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })`}
               aria-label={`Go to photo ${idx + 1}`}
             ></button>
           ))}
         </div>
       </div>
 
-      <p class="text-center mt-8 font-label text-xs uppercase tracking-[0.24em] text-slg-steel">
-        Tap any photo for a closer look
-      </p>
+      <div class="text-center mt-8 text-sm text-slg-text-dark">
+        Tap any photo for a closer look.
+      </div
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="py-20 bg-slg-paper text-slg-ink border-b border-slg-paper-line">
+  <section id="about" class="py-20 bg-slg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <p class="slg-label text-slg-ink-muted mb-3">Contrast Therapy</p>
-        <h2 class="slg-headline text-5xl text-slg-ink mb-6">Why Recovery Matters</h2>
-        <p class="text-lg text-slg-ink leading-relaxed mb-4">
-          Sauna and ice bath therapy are time-tested recovery modalities used by elite athletes, fighters and wellness-focused individuals. The contrast between heat and cold triggers powerful adaptations in your nervous system, circulation and recovery capacity.
+        <h2 class="text-4xl font-display uppercase font-display uppercase mb-6">Why Recovery Matters</h2>
+        <p class="text-lg text-slg-text-dark leading-relaxed mb-4">
+          Sauna and ice bath therapy are time-tested recovery modalities used by elite athletes, fighters, and wellness-focused individuals. The contrast between heat and cold triggers powerful adaptations in your nervous system, circulation, and recovery capacity.
         </p>
-        <p class="text-lg text-slg-ink leading-relaxed">
+        <p class="text-lg text-slg-text-dark leading-relaxed">
           At Soul Lab Recovery, we provide a controlled, safe environment to experience these benefits with expert guidance.
         </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        {[
-          { title: 'Faster Recovery', accent: 'border-t-slg-sky', desc: 'Reduce muscle soreness, accelerate healing, and bounce back from intense training sessions in half the time.' },
-          { title: 'Mental Clarity', accent: 'border-t-slg-pink', desc: 'Reset your nervous system, reduce stress, and experience the mental edge that comes from deliberate recovery.' },
-          { title: 'Immune Boost', accent: 'border-t-slg-sky', desc: 'Strengthen immune resilience through heat shock proteins and improved circulation.' },
-        ].map((card) => (
-          <div class={`bg-slg-night text-slg-bone border border-slg-line border-t-4 ${card.accent} p-8`}>
-            <h3 class="slg-headline text-3xl text-slg-bone mb-3">{card.title}</h3>
-            <p class="text-slg-body text-sm leading-relaxed">{card.desc}</p>
-          </div>
-        ))}
+        <div class="bg-slg-bone border-2 border-slg-pink/30 rounded-none p-8 hover:shadow-lg transition-all">
+          <h3 class="text-xl font-bold font-display uppercase mb-3">Faster Recovery</h3>
+          <p class="text-slg-text-dark ">Reduce muscle soreness, accelerate healing, and bounce back from intense training sessions in half the time.</p>
+        </div>
+
+        <div class="bg-slg-bone border-2 border-slg-pink/30 rounded-none p-8 hover:shadow-lg transition-all">
+          <h3 class="text-xl font-bold font-display uppercase mb-3">Mental Clarity</h3>
+          <p class="text-slg-text-dark ">Reset your nervous system, reduce stress, and experience the mental edge that comes from deliberate recovery.</p>
+        </div>
+
+        <div class="bg-slg-bone border-2 border-slg-pink/30 rounded-none p-8 hover:shadow-lg transition-all">
+          <h3 class="text-xl font-bold font-display uppercase mb-3">Immune Boost</h3>
+          <p class="text-slg-text-dark ">Strengthen immune resilience through heat shock proteins and improved circulation.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- BENEFITS -->
-  <section id="benefits" class="py-16 bg-slg-surface border-b border-slg-line">
+  <section id="benefits" class="py-16 bg-gray-50 border-t border-b">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-10">
-        <p class="slg-label text-slg-sky mb-3">Built for Athletes</p>
-        <h2 class="slg-headline text-4xl sm:text-5xl text-slg-bone mb-3">
-          Why Athletes &amp; Wellness Enthusiasts Choose Soul Lab Recovery
-        </h2>
-        <p class="text-lg text-slg-body">Professional equipment. Real guidance. Flexible access.</p>
+        <h2 class="text-3xl font-display uppercase font-display uppercase mb-3">Why Athletes & Wellness Enthusiasts Choose Soul Lab Recovery</h2>
+        <p class="text-lg text-slg-text-dark">Professional equipment. Real guidance. Flexible access.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-5">
         {[
           ['Professional-Grade Equipment', 'Commercial-quality sauna and ice bath facilities designed for serious recovery.'],
           ['Expert Guidance', 'Our team understands the science and will help you get the most from each session.'],
-          ['Part of Soul Lab Gym', "Recover in the same space where Townsville's best fighters train. Built for serious athletes."],
+          ['Part of Soul Lab Gym', 'Recover in the same space where Townsville\'s best fighters train. Built for serious athletes.'],
           ['Community Focused', 'Part of the Soul Lab family. Recover alongside serious athletes and wellness enthusiasts.'],
-        ].map(([title, desc], i) => (
-          <div class="bg-slg-night border border-slg-line p-6 flex gap-4">
-            <span class:list={['w-1.5 self-stretch shrink-0', i % 2 === 0 ? 'bg-slg-pink' : 'bg-slg-sky']} aria-hidden="true"></span>
+        ].map(([title, desc]) => (
+          <div class="bg-slg-bone border border-gray-200 rounded-none p-6 flex gap-4">
+            <div class="flex-shrink-0">
+              <div class="w-9 h-9 rounded bg-gradient-to-r from-pink-500 to-slg-bone flex items-center justify-center text-white text-lg">✓</div>
+            </div>
             <div>
-              <h3 class="slg-headline text-2xl text-slg-bone mb-1">{title}</h3>
-              <p class="text-slg-body text-sm leading-relaxed">{desc}</p>
+              <h4 class="font-bold text-lg font-display uppercase mb-1">{title}</h4>
+              <p class="text-slg-text-dark text-sm leading-relaxed">{desc}</p>
             </div>
           </div>
         ))}
@@ -244,175 +212,163 @@ const lightboxRecoveryPhotos = resolvedRecoveryPhotos.map(({ fullSrc, alt, title
   </section>
 
   <!-- VIDEO SECTION -->
-  <section id="watch" class="py-20 bg-slg-night border-b border-slg-line">
+  <section id="watch" class="py-20 bg-slg-bone">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
-        <p class="slg-label text-slg-pink mb-3">See It In Action</p>
-        <h2 class="slg-headline text-5xl text-slg-bone mb-3">Watch a Real Session</h2>
-        <p class="max-w-xl mx-auto text-slg-body">Short clip showing the flow: heat, cold, reset.</p>
+        <div class="inline px-4 py-1 text-xs font-bold tracking-wider text-slg-pink bg-slg-bone border border-slg-pink/30 rounded">See It In Action</div>
+        <h2 class="text-4xl font-display uppercase font-display uppercase mt-3">Watch a Real Recovery Session</h2>
+        <p class="max-w-xl mx-auto mt-3 text-slg-text-dark">Short clip showing the flow — heat, cold, reset.</p>
       </div>
-
-      <div class="relative w-full max-w-4xl mx-auto aspect-video overflow-hidden border border-slg-line bg-slg-surface">
-        <iframe
+      
+      <div class="relative w-full max-w-4xl mx-auto aspect-video overflow-hidden rounded-3xl shadow-xl border border-gray-200">
+        <iframe 
           class="w-full h-full"
-          src="https://www.youtube.com/embed/0-iS-bgq5c4"
-          title="Stop Destroying Your Legs: 3 Essential Muay Thai Defences - Soul Lab Gym"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          src="https://www.youtube.com/embed/0-iS-bgq5c4" 
+          title="Stop Destroying Your Legs: 3 Essential Muay Thai Defences - Soul Lab Gym" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
           allowfullscreen
         ></iframe>
       </div>
-      <p class="text-center text-sm text-slg-muted mt-5">
-        Real technique from the mats at Soul Lab. Watch more full sessions and recovery tips on our <a href="https://www.youtube.com/@soullabgym" target="_blank" rel="noopener" class="font-semibold text-slg-sky hover:text-slg-bone underline underline-offset-4">YouTube channel</a>.
+      <p class="text-center text-sm text-slg-text-dark mt-4">
+        Real technique from the mats at Soul Lab. Watch more full sessions and recovery tips on our <a href="https://www.youtube.com/@soullabgym" target="_blank" class="font-semibold text-slg-pink hover:text-slg-pink underline">YouTube channel</a>.
       </p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="py-20 bg-slg-surface">
+  <section class="py-20 bg-slg-bone">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <p class="slg-label text-slg-sky mb-3">Good to Know</p>
-        <h2 class="slg-headline text-5xl text-slg-bone">Frequently Asked Questions</h2>
-      </div>
+      <h2 class="text-3xl font-display uppercase font-display uppercase mb-10 text-center">Frequently Asked Questions</h2>
 
-      <div class="divide-y divide-slg-line border-y border-slg-line">
-        {[
-          ['How hot is the sauna?', '160–180°F (70–82°C). This range gives real physiological benefits while staying comfortable and safe for most people.'],
-          ['Is ice bath exposure dangerous?', 'No. We use 50–60°F (10–15°C) water. Sessions are guided, we teach proper breathing, and we adjust based on your experience level. Cardiovascular consult recommended if you have heart concerns.'],
-          ["I've never done this before, is it beginner friendly?", 'Absolutely. Beginners start with shorter times and we walk you through breathing and timing. No prior experience needed.'],
-          ['How long is a typical session?', 'Plan 45–60 minutes total: 15–20 min sauna, 2–3 min ice bath, plus rest.'],
-          ['Can I use this right after a workout?', "Yes. Many people do their recovery session 10–30 minutes after training. It's one of the best times for contrast therapy."],
-        ].map(([q, a]) => (
-          <details class="group py-5">
-            <summary class="slg-headline text-2xl text-slg-bone flex items-center justify-between gap-4 cursor-pointer list-none">
-              <span>{q}</span>
-              <span class="text-slg-sky font-label text-base group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
-            </summary>
-            <p class="mt-3 text-slg-body leading-relaxed">{a}</p>
-          </details>
-        ))}
+      <div class="space-y-3">
+        <details class="group bg-slg-bone border-2 border-gray-100 rounded-none p-6 open:bg-slg-bone/30 transition-all">
+          <summary class="font-bold text-lg flex items-center justify-between cursor-pointer font-display uppercase">
+            How hot is the sauna?
+            <span class="text-slg-pink group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-4 text-slg-text-dark">160–180°F (70–82°C). This range gives real physiological benefits while staying comfortable and safe for most people.</p>
+        </details>
+
+        <details class="group bg-slg-bone border-2 border-gray-100 rounded-none p-6 open:bg-slg-bone/30 transition-all">
+          <summary class="font-bold text-lg flex items-center justify-between cursor-pointer font-display uppercase">
+            Is ice bath exposure dangerous?
+            <span class="text-slg-pink group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-4 text-slg-text-dark">No. We use 50–60°F (10–15°C) water. Sessions are guided, we teach proper breathing, and we adjust based on your experience level. Cardiovascular consult recommended if you have heart concerns.</p>
+        </details>
+
+        <details class="group bg-slg-bone border-2 border-gray-100 rounded-none p-6 open:bg-slg-bone/30 transition-all">
+          <summary class="font-bold text-lg flex items-center justify-between cursor-pointer font-display uppercase">
+            I’ve never done this before — is it beginner friendly?
+            <span class="text-slg-pink group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-4 text-slg-text-dark">Absolutely. Beginners start with shorter times and we walk you through breathing and timing. No prior experience needed.</p>
+        </details>
+
+        <details class="group bg-slg-bone border-2 border-gray-100 rounded-none p-6 open:bg-slg-bone/30 transition-all">
+          <summary class="font-bold text-lg flex items-center justify-between cursor-pointer font-display uppercase">
+            How long is a typical session?
+            <span class="text-slg-pink group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-4 text-slg-text-dark">Plan 45–60 minutes total: 15–20 min sauna, 2–3 min ice bath, plus rest.</p>
+        </details>
+
+        <details class="group bg-slg-bone border-2 border-gray-100 rounded-none p-6 open:bg-slg-bone/30 transition-all">
+          <summary class="font-bold text-lg flex items-center justify-between cursor-pointer font-display uppercase">
+            Can I use this right after a workout?
+            <span class="text-slg-pink group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-4 text-slg-text-dark">Yes. Many people do their recovery session 10–30 minutes after training. It's one of the best times for contrast therapy.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <TrialCta />
-  </main>
-
   <Footer />
 
   <!-- LIGHTBOX -->
-  <div
-    id="photo-lightbox"
-    class="hidden fixed inset-0 z-[999] bg-slg-night/95 items-center justify-center p-4 cursor-pointer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Recovery photo lightbox"
+  <div 
+    id="photo-lightbox" 
+    onclick="closeLightbox()" 
+    class="hidden fixed inset-0 z-[999] bg-black/95 flex items-center justify-center p-6 cursor-pointer"
   >
-    <button
-      id="recovery-lightbox-close"
-      type="button"
-      aria-label="Close lightbox"
-      class="absolute top-5 right-5 border border-slg-line bg-slg-surface text-slg-bone hover:border-slg-sky hover:text-slg-sky w-11 h-11 flex items-center justify-center text-xl cursor-pointer z-[1001]"
+    <button 
+      onclick="event.stopImmediatePropagation(); closeLightbox()" 
+      class="absolute top-6 right-6 text-white text-4xl hover:text-pink-400 z-[1001] font-light"
     >
       ✕
     </button>
-
-    <div id="recovery-lightbox-inner" class="max-w-5xl w-full cursor-default">
-      <img id="lightbox-img" class="max-h-[80vh] mx-auto border border-slg-line object-contain" src="" alt="" />
-      <p id="lightbox-caption" class="slg-headline text-center text-slg-bone text-3xl mt-4"></p>
+    
+    <div onclick="event.stopImmediatePropagation()" class="max-w-6xl w-full">
+      <img id="lightbox-img" class="max-h-[82vh] mx-auto rounded-3xl shadow-2xl border border-white/10" src="" alt="" />
+      <p id="lightbox-caption" class="text-center text-white text-2xl font-semibold mt-5 tracking-tight"></p>
     </div>
   </div>
 </Layout>
 
-<style>
-  .recovery-hero-scrim {
-    background:
-      radial-gradient(ellipse 80% 40% at 50% 0%, #6BB6F22E, transparent 70%),
-      radial-gradient(ellipse 80% 30% at 50% 100%, #FF7AB81F, transparent 70%),
-      linear-gradient(180deg, rgba(9, 12, 18, 0.72) 0%, rgba(9, 12, 18, 0.65) 55%, #090C12 100%);
-  }
-</style>
+<script>
+  const recoveryPhotos = {recoveryPhotos};
 
-<script define:vars={{ lightboxRecoveryPhotos }}>
+  // Mobile carousel active dot tracking
   document.addEventListener('DOMContentLoaded', () => {
     const carousel = document.getElementById('mobile-carousel');
-    const dots = document.querySelectorAll('.carousel-dot');
+    if (!carousel) return;
 
-    if (carousel && dots.length) {
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const slideIdx = Number(dot.getAttribute('data-slide'));
-          carousel.children[slideIdx]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-        });
+    const dots = carousel.parentElement.querySelectorAll('.carousel-dot');
+
+    const updateActiveDot = () => {
+      const containerCenter = carousel.scrollLeft + carousel.offsetWidth / 2;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      Array.from(carousel.children).forEach((child, i) => {
+        const childCenter = child.offsetLeft + child.offsetWidth / 2;
+        const dist = Math.abs(containerCenter - childCenter);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = i;
+        }
       });
 
-      const updateActiveDot = () => {
-        const containerCenter = carousel.scrollLeft + carousel.offsetWidth / 2;
-        let closestIdx = 0;
-        let closestDist = Infinity;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-slg-pink', i === closestIdx);
+        dot.classList.toggle('bg-gray-300', i !== closestIdx);
+      });
+    };
 
-        Array.from(carousel.children).forEach((child, i) => {
-          const childCenter = child.offsetLeft + child.offsetWidth / 2;
-          const dist = Math.abs(containerCenter - childCenter);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestIdx = i;
-          }
-        });
+    carousel.addEventListener('scroll', updateActiveDot);
+    // Set initial active dot
+    setTimeout(updateActiveDot, 100);
+  });
 
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('bg-slg-sky', i === closestIdx);
-          dot.classList.toggle('bg-slg-line', i !== closestIdx);
-        });
-      };
-
-      carousel.addEventListener('scroll', updateActiveDot);
-      setTimeout(updateActiveDot, 100);
-    }
-
+  function openPhotoLightbox(index) {
     const modal = document.getElementById('photo-lightbox');
-    const inner = document.getElementById('recovery-lightbox-inner');
-    const closeBtn = document.getElementById('recovery-lightbox-close');
     const img = document.getElementById('lightbox-img');
     const caption = document.getElementById('lightbox-caption');
+    if (!modal || !img || !caption) return;
 
-    function openPhotoLightbox(index) {
-      if (!modal || !img || !caption) return;
-      const photo = lightboxRecoveryPhotos[index];
-      if (!photo) return;
-      img.src = photo.src;
-      img.alt = photo.alt;
-      caption.textContent = photo.title;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
+    const photo = recoveryPhotos[index];
+    img.src = photo.src;
+    img.alt = photo.alt;
+    caption.textContent = photo.title;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
 
-    function closeLightbox() {
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
+  function closeLightbox() {
+    const modal = document.getElementById('photo-lightbox');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
 
-    document.querySelectorAll('.recovery-photo-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        openPhotoLightbox(Number(btn.getAttribute('data-index')));
-      });
-    });
-
-    closeBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
+  document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('photo-lightbox');
+    if (modal && !modal.classList.contains('hidden') && e.key === 'Escape') {
       closeLightbox();
-    });
-    inner?.addEventListener('click', (e) => e.stopPropagation());
-    modal?.addEventListener('click', closeLightbox);
-
-    document.addEventListener('keydown', (e) => {
-      if (modal && !modal.classList.contains('hidden') && e.key === 'Escape') {
-        closeLightbox();
-      }
-    });
+    }
   });
 </script>

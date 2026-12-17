@@ -6,104 +6,106 @@ import { TRIAL_OFFER } from '../data/trial';
 ---
 
 <Layout
-  title="Book Your Free Trial | Soul Lab Gym"
+  title="Book Your Free Trial — Soul Lab Gym"
   description={`Book your ${TRIAL_OFFER} at Soul Lab Gym. Loaner gear included. Pick a class from the timetable and book your spot.`}
 >
   <Nav />
 
-  <main id="main-content">
+  <div>
+
     <!-- PAGE HEADER -->
-    <section class="slg-hero-glow border-b border-slg-line py-20 sm:py-24">
+    <section class="py-20 bg-slg-bone">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="slg-label text-slg-sky mb-4">Free Trial · Soul Lab Gym</p>
-        <h1 class="slg-headline text-6xl sm:text-7xl lg:text-8xl text-slg-bone mb-5">
-          Book Your <span class="text-slg-sky">Trial Class</span>
+        <div class="inline-block text-xs font-bold uppercase px-3 py-1 mb-6 bg-slg-pink text-white tracking-wider">Free Trial</div>
+        <h1 class="text-5xl sm:text-6xl font-display uppercase text-slg-text-dark mb-6">
+          Book Your <span class="text-slg-pink">Trial Class</span>
         </h1>
-        <span class="slg-bar w-36 sm:w-48 mx-auto mb-6" aria-hidden="true"></span>
-        <p class="text-slg-body text-lg leading-relaxed max-w-2xl mx-auto">
-          Start with {TRIAL_OFFER}. Browse the live timetable below, pick a session that suits you, and book directly into that slot. No experience needed, loaner gear provided.
+        <p class="text-slg-text-dark text-lg leading-relaxed max-w-2xl mx-auto">
+          Your first class is on us. Browse the live timetable below, pick a session that suits you, and book directly into that slot — no experience needed, loaner gear provided.
         </p>
       </div>
     </section>
 
     <!-- WHAT YOU GET -->
-    <section class="py-16 bg-slg-surface border-b border-slg-line">
+    <section class="py-16 bg-slg-dark">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="slg-headline text-4xl text-slg-bone text-center mb-10">What's Included</h2>
+        <h2 class="text-3xl font-display uppercase text-white text-center mb-12">What's Included</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-slg-night border border-slg-line border-t-4 border-t-slg-sky p-8 text-center">
-            <div class="slg-headline text-5xl text-slg-sky mb-3">1×</div>
-            <h3 class="slg-headline text-2xl text-slg-bone mb-2">{TRIAL_OFFER}</h3>
-            <p class="text-slg-body text-sm leading-relaxed">
-              Join any class on the schedule. Train alongside the team, coached from the ground up. No experience needed.
-            </p>
+          <div class="border border-slg-pink/30 p-8 text-center">
+            <div class="text-slg-pink text-4xl mb-4">1×</div>
+            <h3 class="text-white font-bold text-lg uppercase tracking-wide mb-2">Free Trial Class</h3>
+            <p class="text-white/70 text-sm leading-relaxed">Join any class on the schedule. Train alongside the team, coached from the ground up — no experience needed.</p>
           </div>
-          <div class="bg-slg-night border border-slg-line border-t-4 border-t-slg-pink p-8 text-center">
-            <div class="slg-headline text-5xl text-slg-pink mb-3">GEAR</div>
-            <h3 class="slg-headline text-2xl text-slg-bone mb-2">Loaner Gear Included</h3>
-            <p class="text-slg-body text-sm leading-relaxed">
-              Don't own gloves or wraps? No problem. We kit you out so you can show up and train.
-            </p>
+          <div class="border border-slg-pink/30 p-8 text-center">
+            <div class="text-slg-pink mb-4">
+              <svg class="w-10 h-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <h3 class="text-white font-bold text-lg uppercase tracking-wide mb-2">Loaner Gear Included</h3>
+            <p class="text-white/70 text-sm leading-relaxed">Don't own gloves or wraps? No problem. We kit you out so you can just show up and train.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="py-16 bg-slg-night border-b border-slg-line">
+    <section class="py-16 bg-slg-bone">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="slg-headline text-4xl text-slg-bone text-center mb-12">How It Works</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { num: '01', title: 'Pick a Class', accent: 'text-slg-sky', bar: 'bg-slg-sky', body: 'Browse the live timetable below and find a session that works for your schedule.' },
-            { num: '02', title: 'Book Your Spot', accent: 'text-slg-pink', bar: 'bg-slg-pink', body: 'Click the class to book directly into that slot. Takes 60 seconds, no credit card required.' },
-            { num: '03', title: 'Show Up & Train', accent: 'text-slg-sky', bar: 'bg-slg-sky', body: 'Come in, grab loaner gear if you need it, and let a coach take you through your first session.' },
-          ].map((step) => (
-            <div class="bg-slg-surface border border-slg-line p-7">
-              <div class="flex items-center gap-3 mb-4">
-                <span class={`w-1.5 h-8 shrink-0 ${step.bar}`} aria-hidden="true"></span>
-                <span class={`slg-headline text-4xl ${step.accent}`}>{step.num}</span>
-              </div>
-              <h3 class="slg-headline text-2xl text-slg-bone mb-2">{step.title}</h3>
-              <p class="text-slg-body text-sm leading-relaxed">{step.body}</p>
-            </div>
-          ))}
+        <h2 class="text-3xl font-display uppercase text-slg-text-dark text-center mb-12">How It Works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div>
+            <div class="w-12 h-12 bg-slg-pink text-white font-display text-2xl flex items-center justify-center mx-auto mb-4">1</div>
+            <h3 class="font-bold text-slg-text-dark uppercase tracking-wide mb-2">Pick a Class</h3>
+            <p class="text-slg-text-dark/80 text-sm leading-relaxed">Browse the live timetable below and find a session that works for your schedule.</p>
+          </div>
+          <div>
+            <div class="w-12 h-12 bg-slg-pink text-white font-display text-2xl flex items-center justify-center mx-auto mb-4">2</div>
+            <h3 class="font-bold text-slg-text-dark uppercase tracking-wide mb-2">Book Your Spot</h3>
+            <p class="text-slg-text-dark/80 text-sm leading-relaxed">Click the class to book directly into that slot. Takes 60 seconds — no credit card required.</p>
+          </div>
+          <div>
+            <div class="w-12 h-12 bg-slg-pink text-white font-display text-2xl flex items-center justify-center mx-auto mb-4">3</div>
+            <h3 class="font-bold text-slg-text-dark uppercase tracking-wide mb-2">Show Up & Train</h3>
+            <p class="text-slg-text-dark/80 text-sm leading-relaxed">Come in, grab loaner gear if you need it, and let a coach take you through your first session.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TIMETABLE & GYMDESK WIDGET (Light Paper container so Gymdesk widget stays legible) -->
-    <section class="py-16 bg-slg-paper text-slg-ink border-b border-slg-paper-line" id="timetable">
+    <!-- TIMETABLE -->
+    <section class="py-16 bg-slg-bone" id="timetable">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
-          <p class="slg-label text-slg-ink-muted mb-2">Live Schedule</p>
-          <h2 class="slg-headline text-5xl text-slg-ink mb-3">Pick Your Class</h2>
-          <p class="text-slg-ink text-base max-w-xl mx-auto">
+          <h2 class="text-4xl font-display uppercase text-slg-text-dark mb-3">
+            Pick Your <span class="text-slg-pink">Class</span>
+          </h2>
+          <p class="text-slg-text-dark/80 text-base max-w-xl mx-auto">
             All sessions are open to beginners unless marked otherwise. Click a class in the schedule to book your trial spot.
           </p>
         </div>
 
         <!-- CLASS LEVELS -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-          <div class="bg-white border border-slg-paper-line border-l-[6px] border-l-slg-sky p-6">
-            <span class="font-label text-xs font-semibold uppercase tracking-[0.22em] text-slg-ink-muted block mb-2">Level 1</span>
-            <h3 class="slg-headline text-2xl text-slg-ink mb-2">All Levels Welcome</h3>
-            <p class="text-slg-ink text-sm leading-relaxed">Whether it's your first session or you've trained for years, coaches scale every class to meet you where you're at.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div class="bg-slg-bone border-2 border-slg-pink/30 p-6">
+            <span class="bg-slg-bone border border-slg-pink/30 text-slg-text-dark text-xs font-bold uppercase tracking-wider px-3 py-1 inline-block mb-3">Level 1</span>
+            <h3 class="text-lg font-bold text-slg-text-dark mb-2">All Levels Welcome</h3>
+            <p class="text-slg-text-dark/80 text-sm leading-relaxed">Whether it's your first session or you've trained for years — coaches scale every class to meet you where you're at.</p>
           </div>
-          <div class="bg-white border border-slg-paper-line border-l-[6px] border-l-slg-pink p-6">
-            <span class="font-label text-xs font-semibold uppercase tracking-[0.22em] text-slg-ink-muted block mb-2">Level 2</span>
-            <h3 class="slg-headline text-2xl text-slg-ink mb-2">Intermediate</h3>
-            <p class="text-slg-ink text-sm leading-relaxed">Technique-driven sessions with pad rounds, partner drills and conditioning. For students who know the basics.</p>
+          <div class="bg-slg-bone border-2 border-slg-pink/30 p-6">
+            <span class="bg-slg-bone border border-slg-pink text-slg-pink text-xs font-bold uppercase tracking-wider px-3 py-1 inline-block mb-3">Level 2</span>
+            <h3 class="text-lg font-bold text-slg-text-dark mb-2">Intermediate</h3>
+            <p class="text-slg-text-dark/80 text-sm leading-relaxed">Technique-driven sessions with pad rounds, partner drills, and conditioning. For students who know the basics.</p>
           </div>
-          <div class="bg-white border border-slg-paper-line border-l-[6px] border-l-slg-night p-6">
-            <span class="font-label text-xs font-semibold uppercase tracking-[0.22em] text-slg-ink-muted block mb-2">Level 3 · Invite Only</span>
-            <h3 class="slg-headline text-2xl text-slg-ink mb-2">Fighters / Advanced</h3>
-            <p class="text-slg-ink text-sm leading-relaxed">Invitation-only training blocks for fighters. Sparring, clinch and fight camp preparation.</p>
+          <div class="bg-slg-bone border-2 border-slg-pink/30 p-6">
+            <span class="bg-slg-bone border border-slg-pink text-slg-pink text-xs font-bold uppercase tracking-wider px-3 py-1 inline-block mb-3">Level 3 — Invite Only</span>
+            <h3 class="text-lg font-bold text-slg-text-dark mb-2">Fighters / Advanced</h3>
+            <p class="text-slg-text-dark/80 text-sm leading-relaxed">Invitation-only training blocks for fighters. Sparring, clinch, and fight camp preparation.</p>
           </div>
         </div>
 
-        <!-- GYMDESK WIDGET (untouched logic & attributes) -->
-        <div class="bg-white border border-slg-paper-line p-6 sm:p-8">
+        <!-- GYMDESK WIDGET -->
+        <div class="bg-slg-bone border-2 border-slg-pink/30 p-8">
           <div id="gymdesk-widget-trial" class="gymdesk-schedule" attr-gym="DLVb1" attr-visible_schedule="all" attr-default_schedule="all"></div>
         </div>
 
@@ -122,25 +124,25 @@ import { TRIAL_OFFER } from '../data/trial';
     </section>
 
     <!-- CLAIM TRIAL CTA -->
-    <section class="py-20 bg-slg-night">
+    <section class="py-20 bg-slg-dark">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="slg-label text-slg-sky mb-3">Ready to train?</p>
-        <h2 class="slg-headline text-5xl sm:text-6xl text-slg-bone mb-4">
+        <h2 class="text-4xl sm:text-5xl font-display uppercase text-white mb-4">
           Ready to <span class="text-slg-pink">Start?</span>
         </h2>
-        <span class="slg-bar w-28 mx-auto my-5" aria-hidden="true"></span>
-        <p class="text-slg-body text-lg mb-9 max-w-xl mx-auto leading-relaxed">
-          Start with {TRIAL_OFFER}, no strings attached. Pick a session from the timetable, show up and train. Loaner gear provided.
+        <p class="text-white/80 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+          One free class, no strings attached. Pick a session from the timetable, show up, and train. Loaner gear provided.
         </p>
-        <a href="https://soullabgymoffer.com/offer" class="btn-pink">
-          Book your {TRIAL_OFFER} →
+        <a
+          href="https://soullabgymoffer.com/offer"
+          class="inline-block bg-slg-pink hover:bg-slg-pink-hover text-white font-bold text-sm uppercase tracking-widest px-10 py-5 transition-colors"
+        >
+          Claim Your Free Trial
         </a>
-        <p class="font-label text-slg-steel text-xs mt-6 uppercase tracking-[0.24em]">
-          No credit card required <span class="mx-1.5" aria-hidden="true">|</span> Cancel anytime
-        </p>
+        <p class="text-white/40 text-xs mt-6 uppercase tracking-wider">No credit card required · Cancel anytime</p>
       </div>
     </section>
-  </main>
+
+  </div>
 
   <Footer />
 </Layout>
