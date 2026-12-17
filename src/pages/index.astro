@@ -9,7 +9,6 @@ import { currentWhatsOn } from '../data/whats-on';
 import { TRIAL_OFFER } from '../data/trial';
 import { getAssetImage } from '../lib/images';
 
-const OFFER = 'https://soullabgymoffer.com/offer';
 const whatsOn = currentWhatsOn();
 
 const heroImg = getAssetImage('/photos/joseph-gym-wall-colour.jpg');
@@ -141,7 +140,7 @@ const localBusinessJsonLd = {
         </p>
 
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href={OFFER} class="btn-pink">Book your {TRIAL_OFFER}</a>
+          <a href="/book-trial" class="btn-pink">Book your {TRIAL_OFFER}</a>
           <a href="/timetable" class="btn-ghost">View timetable</a>
         </div>
       </div>
