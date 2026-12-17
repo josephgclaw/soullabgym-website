@@ -6,15 +6,16 @@ export interface Props {
   title: string;
   description?: string;
   ogImage?: string;
-  /** 'dark' gives the whole page a black background (timetable, prices). */
   theme?: 'light' | 'dark';
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = "Soul Lab Gym — Townsville's Muay Thai Home for Families, Fighters & Future Champions. Train with WMO state champion Joseph Gabiola.",
+  description = "Soul Lab Gym, Townsville's Muay Thai home for families, fighters and future champions. Train with WMO state champion Joseph Gabiola.",
   ogImage = '/og-image.jpg',
-  theme = 'light',
+  theme = 'dark',
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site ?? 'https://soullabgym.com';
@@ -24,11 +25,12 @@ const canonicalUrl = new URL(canonicalPath, site).href;
 ---
 
 <!doctype html>
-<html lang="en" class={theme === 'dark' ? 'bg-slg-dark text-slg-text-light' : 'bg-slg-bone text-slg-text-dark'} data-theme={theme}>
+<html lang="en-AU" class={theme === 'light' ? 'bg-slg-paper text-slg-ink' : 'bg-slg-night text-slg-bone'} data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -38,6 +40,9 @@ const canonicalUrl = new URL(canonicalPath, site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Anton-Regular.latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/BarlowCondensed-SemiBold.latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Barlow-Regular.latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N95Q3GMLXH"></script>
     <script>
@@ -46,9 +51,6 @@ const canonicalUrl = new URL(canonicalPath, site).href;
       gtag('js', new Date());
       gtag('config', 'G-N95Q3GMLXH');
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <slot name="head" />
     <title>{title}</title>
     <!-- Microsoft Clarity -->
@@ -59,9 +61,8 @@ const canonicalUrl = new URL(canonicalPath, site).href;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "x6ws77hcwr");
     </script>
-
   </head>
-  <body class={`min-h-screen ${theme === 'dark' ? 'bg-slg-dark text-slg-text-light' : 'bg-slg-bone text-slg-text-dark'}`}>
+  <body class={`min-h-screen font-body antialiased ${theme === 'light' ? 'bg-slg-paper text-slg-ink' : 'bg-slg-night text-slg-bone'}`}>
     <slot />
     <script>
       // Reveal-on-scroll for [data-reveal] elements

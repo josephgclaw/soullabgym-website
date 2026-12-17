@@ -1,195 +1,299 @@
 ---
+import { Image } from 'astro:assets';
+import slgLogo from '../assets/slg-logo-sky-blue-bone.png';
+import { TRIAL_OFFER } from '../data/trial';
+
 /**
  * Site navigation.
- * The menu is a funnel: Timetable and Prices answer the two questions every
- * visitor has, and "Free Trial" is the one action we want. Everything else
- * sits in the Programs and About dropdowns. Edit the arrays below to change it.
+ * Clear top-level links for first-time visitors + one strong primary Free Trial CTA.
  */
-const primaryLinks = [
+const navLinks = [
   { href: '/timetable', label: 'Timetable' },
+  { href: '/kids', label: 'Kids' },
   { href: '/prices', label: 'Prices' },
-];
-
-const programLinks = [
-  { href: '/timetable', label: 'Classes & Timetable' },
-  { href: '/kids', label: 'Kids & Teens' },
-  { href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=nav', label: 'Private Training' },
   { href: '/recovery', label: 'Recovery' },
-  { href: '/grading', label: 'Kids Grading' },
+  { href: '/fight', label: 'Fight Night' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ];
 
-const aboutLinks = [
-  { href: '/about', label: 'Our Story' },
+const moreLinks = [
+  { href: '/grading', label: 'Kids Grading' },
+  { href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=nav', label: 'Private Training' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/testimonials', label: 'Reviews' },
-  { href: '/contact', label: 'Contact' },
 ];
 
 const OFFER = 'https://soullabgymoffer.com/offer';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => currentPath === href;
-const inGroup = (links: { href: string }[]) => links.some((l) => isActive(l.href));
 ---
 
-<>
-  <!-- Announcement Bar -->
-  <div class="bg-slg-pink py-1.5 text-center text-[11px] sm:text-xs text-white font-semibold uppercase tracking-widest">
-    <span class="hidden sm:inline">New to Soul Lab? Start with a free trial.</span><span class="sm:hidden">Start with a free trial.</span> <a href={OFFER} class="ml-1 underline underline-offset-2 hover:text-white/80 whitespace-nowrap">Claim yours →</a>
+<header class="sticky top-0 z-50">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Announcement Bar: Sky Blue bg with Night text (8.95:1 WCAG AA/AAA), fixed height to prevent font-load CLS -->
+  <div class="bg-slg-sky text-slg-night h-9 px-3 flex items-center justify-center text-center font-label font-semibold text-xs sm:text-[13px] uppercase tracking-[0.12em] sm:tracking-[0.2em] whitespace-nowrap overflow-hidden">
+    <span class="hidden sm:inline">New to Soul Lab? Start with {TRIAL_OFFER}.</span><span class="sm:hidden">Start with {TRIAL_OFFER}.</span>
+    <a href={OFFER} class="ml-2 underline underline-offset-4 decoration-2 font-bold hover:opacity-80 whitespace-nowrap">Book now →</a>
   </div>
 
-  <nav class="site-nav relative z-50 bg-slg-dark border-b border-white/10" aria-label="Main">
+  <nav class="site-nav relative bg-slg-night border-b border-slg-line" aria-label="Main">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-[68px] gap-6">
-        <!-- Logo -->
-        <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Soul Lab Gym home">
-          <span class="font-display text-2xl text-slg-pink tracking-tight leading-none">SOUL LAB</span>
-          <span class="font-display text-2xl text-slg-pink tracking-tight leading-none">GYM</span>
+      <div class="flex items-center justify-between h-[74px] gap-4">
+        <!-- Top-left brand logo (never stretched or recoloured) -->
+        <a href="/" class="flex items-center shrink-0 py-1.5" aria-label="Soul Lab Gym home">
+          <Image
+            src={slgLogo}
+            alt="Soul Lab Gym"
+            width={160}
+            height={110}
+            format="webp"
+            quality={90}
+            loading="eager"
+            class="h-12 sm:h-[50px] w-auto block"
+          />
         </a>
 
-        <!-- Desktop: centre links -->
-        <div class="hidden md:flex items-center gap-1 lg:gap-2">
-          {primaryLinks.map((link) => (
-            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} class:list={['nav-link nav-link-primary', { 'is-active': isActive(link.href) }]}>
+        <!-- Desktop: clear top-level links -->
+        <div class="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={['nav-link', { 'is-active': isActive(link.href) }]}
+            >
               {link.label}
             </a>
           ))}
-
-          <div class="nav-group relative">
-            <button type="button" class:list={['nav-link', { 'is-active': inGroup(programLinks) }]} aria-haspopup="true" aria-expanded="false">
-              Programs
-              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            <div class="nav-menu">
-              {programLinks.map((link) => (
-                <a href={link.href} class:list={['nav-menu-item', { 'is-active': isActive(link.href) }]}>{link.label}</a>
-              ))}
-            </div>
-          </div>
-
-          <div class="nav-group relative">
-            <button type="button" class:list={['nav-link', { 'is-active': inGroup(aboutLinks) }]} aria-haspopup="true" aria-expanded="false">
-              About
-              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            <div class="nav-menu">
-              {aboutLinks.map((link) => (
-                <a href={link.href} class:list={['nav-menu-item', { 'is-active': isActive(link.href) }]}>{link.label}</a>
-              ))}
-            </div>
-          </div>
         </div>
 
-        <!-- Desktop: actions -->
-        <div class="hidden md:flex items-center gap-2.5 shrink-0">
-          <a href="https://slg.gymdesk.com/login" class="nav-link text-white/60 hover:text-white">Login</a>
+        <!-- Desktop: member login + single strong primary CTA -->
+        <div class="hidden lg:flex items-center gap-3 shrink-0">
+          <a href="https://slg.gymdesk.com/login" class="nav-login">Login</a>
           <a href={OFFER} class="nav-btn nav-btn-primary">
             Free Trial
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            <span aria-hidden="true">→</span>
           </a>
-          <a href="/contact" class="nav-btn nav-btn-secondary">Contact Us</a>
         </div>
 
-        <!-- Mobile: quick trial button + hamburger -->
-        <div class="md:hidden flex items-center gap-2">
+        <!-- Mobile / Tablet: quick trial button + accessible menu toggle -->
+        <div class="lg:hidden flex items-center gap-2">
           <a href={OFFER} class="nav-btn nav-btn-primary nav-btn-sm">Free Trial</a>
           <button
             id="mobile-menu-btn"
             type="button"
-            class="p-2 -mr-2 text-white hover:text-slg-pink focus:outline-none"
-            aria-label="Toggle menu"
+            class="mobile-toggle"
+            aria-label="Open menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
           >
             <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
             <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="mobile-menu md:hidden bg-slg-dark border-t border-white/10" hidden>
-      <div class="px-4 py-5 flex flex-col gap-5">
-        <div class="grid grid-cols-2 gap-3">
-          {primaryLinks.map((link) => (
-            <a href={link.href} class:list={['mobile-tile', { 'is-active': isActive(link.href) }]}>{link.label}</a>
+    <!-- Mobile Menu (positioned overlay so opening causes zero layout shift) -->
+    <div id="mobile-menu" class="mobile-menu lg:hidden bg-slg-night border-t border-b border-slg-line" hidden>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+        <a href={OFFER} class="nav-btn nav-btn-primary justify-center py-3.5 text-sm w-full">
+          Book your {TRIAL_OFFER} →
+        </a>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={['mobile-tile', { 'is-active': isActive(link.href) }]}
+            >
+              {link.label}
+            </a>
           ))}
         </div>
 
-        <a href={OFFER} class="nav-btn nav-btn-primary justify-center py-3.5 text-sm">Claim Your Free Trial →</a>
-
-        <div class="grid grid-cols-2 gap-6 pt-2">
-          <div>
-            <p class="mobile-heading">Programs</p>
-            {programLinks.map((link) => (
-              <a href={link.href} class:list={['mobile-link', { 'is-active': isActive(link.href) }]}>{link.label}</a>
-            ))}
-          </div>
-          <div>
-            <p class="mobile-heading">About</p>
-            {aboutLinks.map((link) => (
-              <a href={link.href} class:list={['mobile-link', { 'is-active': isActive(link.href) }]}>{link.label}</a>
+        <div class="border-t border-slg-line pt-4">
+          <p class="mobile-heading">More at Soul Lab</p>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+            {moreLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={['mobile-link', { 'is-active': isActive(link.href) }]}
+              >
+                {link.label}
+              </a>
             ))}
           </div>
         </div>
 
-        <div class="border-t border-white/10 pt-4 flex items-center justify-between">
-          <a href="https://slg.gymdesk.com/login" class="text-sm font-medium text-white/70 hover:text-white py-2">Member Login</a>
-          <a href="/contact" class="nav-btn nav-btn-secondary nav-btn-sm">Contact Us</a>
+        <div class="border-t border-slg-line pt-4 flex items-center justify-between gap-4">
+          <a href="https://slg.gymdesk.com/login" class="font-label text-sm uppercase tracking-[0.18em] font-semibold text-slg-muted hover:text-slg-bone py-2">
+            Member Login
+          </a>
+          <a href="tel:0432558304" class="font-label text-sm uppercase tracking-[0.18em] font-semibold text-slg-sky hover:text-slg-bone py-2">
+            0432 558 304
+          </a>
         </div>
       </div>
     </div>
   </nav>
-</>
+</header>
 
 <style>
   .nav-link {
-    display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px;
-    font-size: 14px; font-weight: 500; color: rgba(255,255,255,.82); background: none; border: 0; cursor: pointer;
-    transition: color .15s, background .15s; font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--slg-bone);
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
-  .nav-link:hover { color: #fff; background: rgba(255,255,255,.06); }
-  .nav-link.is-active { color: #EC4899; }
-  .nav-link-primary { font-weight: 700; color: #fff; letter-spacing: .01em; }
-  .nav-link-primary.is-active { color: #EC4899; background: rgba(236,72,153,.1); }
+  .nav-link:hover {
+    color: var(--slg-sky);
+    background-color: var(--slg-tile);
+  }
+  .nav-link.is-active {
+    color: var(--slg-sky);
+    border-bottom-color: var(--slg-sky);
+  }
+
+  .nav-login {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slg-muted);
+    transition: color 0.15s ease;
+  }
+  .nav-login:hover {
+    color: var(--slg-bone);
+  }
 
   .nav-btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; transition: background .15s, color .15s, transform .15s, box-shadow .15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .nav-btn-sm { padding: 8px 14px; font-size: 12px; }
-  .nav-btn-primary { background: #EC4899; color: #fff; box-shadow: 0 8px 24px -10px rgba(236,72,153,.8); }
-  .nav-btn-primary:hover { background: #D4318A; transform: translateY(-1px); }
-  .nav-btn-secondary { background: rgba(255,255,255,.1); color: #fff; }
-  .nav-btn-secondary:hover { background: rgba(255,255,255,.18); }
-
-  /* Dropdowns: open on hover and keyboard focus, with a small bridge so the cursor can cross the gap */
-  .nav-group::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
-  .nav-menu {
-    position: absolute; left: 0; top: calc(100% + 10px); min-width: 208px; padding: 6px; z-index: 20;
-    background: #16131a; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(236,72,153,.08);
-    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .16s ease, transform .16s ease, visibility .16s;
+  .nav-btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
   }
-  .nav-group:hover .nav-menu, .nav-group:focus-within .nav-menu { opacity: 1; visibility: visible; transform: none; }
-  .nav-menu-item { display: block; padding: 10px 12px; border-radius: 9px; font-size: 14px; color: rgba(255,255,255,.85); transition: background .12s, color .12s; }
-  .nav-menu-item:hover { background: rgba(255,255,255,.07); color: #fff; }
-  .nav-menu-item.is-active { color: #EC4899; }
+  /* Hot Pink bg + Night text (8.13:1 contrast) */
+  .nav-btn-primary {
+    background-color: var(--slg-pink);
+    color: var(--slg-night);
+    border: 2px solid var(--slg-pink);
+  }
+  .nav-btn-primary:hover {
+    background-color: var(--slg-bone);
+    border-color: var(--slg-bone);
+    color: var(--slg-night);
+  }
 
-  /* Mobile */
-  .mobile-menu[hidden] { display: none; }
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
+    color: var(--slg-bone);
+    background-color: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .mobile-toggle:hover {
+    color: var(--slg-sky);
+    border-color: var(--slg-line);
+    background-color: var(--slg-surface);
+  }
+
+  /* Mobile menu overlays content below navbar to avoid layout shift */
+  .mobile-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 50;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+  .mobile-menu[hidden] {
+    display: none;
+  }
   .mobile-tile {
-    display: block; text-align: center; padding: 18px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
-    font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; color: #fff; transition: background .15s, border-color .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 13px 10px;
+    border: 1px solid var(--slg-line);
+    background-color: var(--slg-surface);
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--slg-bone);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .mobile-tile:hover { background: rgba(255,255,255,.08); }
-  .mobile-tile.is-active { background: #EC4899; border-color: #EC4899; }
-  .mobile-heading { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.45); }
-  .mobile-link { display: block; padding: 8px 0; font-size: 15px; color: rgba(255,255,255,.85); }
-  .mobile-link.is-active { color: #EC4899; font-weight: 600; }
+  .mobile-tile:hover {
+    border-color: var(--slg-sky);
+    background-color: var(--slg-tile);
+  }
+  .mobile-tile.is-active {
+    background-color: var(--slg-sky);
+    border-color: var(--slg-sky);
+    color: var(--slg-night);
+  }
+  .mobile-heading {
+    margin: 0 0 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--slg-sky);
+  }
+  .mobile-link {
+    display: block;
+    padding: 8px 0;
+    font-size: 15px;
+    color: var(--slg-body);
+  }
+  .mobile-link:hover {
+    color: var(--slg-bone);
+  }
+  .mobile-link.is-active {
+    color: var(--slg-sky);
+    font-weight: 600;
+  }
 </style>
 
 <script>
@@ -198,11 +302,25 @@ const inGroup = (links: { href: string }[]) => links.some((l) => isActive(l.href
   const hamburger = document.getElementById('hamburger-icon');
   const closeIcon = document.getElementById('close-icon');
 
-  btn?.addEventListener('click', () => {
-    const open = menu?.hasAttribute('hidden');
-    if (open) menu?.removeAttribute('hidden'); else menu?.setAttribute('hidden', '');
-    hamburger?.classList.toggle('hidden', !!open);
+  function setMenuOpen(open: boolean) {
+    if (!btn || !menu) return;
+    if (open) menu.removeAttribute('hidden');
+    else menu.setAttribute('hidden', '');
+    hamburger?.classList.toggle('hidden', open);
     closeIcon?.classList.toggle('hidden', !open);
-    btn.setAttribute('aria-expanded', String(!!open));
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  btn?.addEventListener('click', () => {
+    const isOpen = !menu?.hasAttribute('hidden');
+    setMenuOpen(!isOpen);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hasAttribute('hidden')) {
+      setMenuOpen(false);
+      btn?.focus();
+    }
   });
 </script>

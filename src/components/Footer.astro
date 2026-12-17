@@ -1,36 +1,51 @@
 ---
+import { Image } from 'astro:assets';
+import slgLogo from '../assets/slg-logo-sky-blue-bone.png';
+import { TRIAL_OFFER } from '../data/trial';
 ---
 
-<footer class="bg-[#080808] text-white/60">
+<footer class="bg-slg-night text-slg-body border-t border-slg-line">
+  <div class="slg-stripe" aria-hidden="true"></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
       <!-- Brand -->
       <div>
-        <a href="/" class="flex items-baseline gap-1.5 mb-4">
-          <span class="font-display text-2xl text-slg-pink tracking-tight">SOUL LAB</span>
-          <span class="text-xs font-bold text-white/40 tracking-[0.3em] uppercase">Gym</span>
+        <a href="/" class="inline-block mb-5" aria-label="Soul Lab Gym home">
+          <Image
+            src={slgLogo}
+            alt="Soul Lab Gym"
+            width={175}
+            height={120}
+            format="webp"
+            quality={90}
+            loading="lazy"
+            decoding="async"
+            class="h-14 w-auto block"
+          />
         </a>
-        <p class="text-white/60 text-sm leading-relaxed mb-3">
-          Townsville's premier Muay Thai gym for families, fighters, and future champions.
+        <p class="text-slg-body text-sm leading-relaxed mb-3">
+          Townsville's Muay Thai gym for families, fighters and future champions.
         </p>
-        <p class="text-white/30 text-xs italic">Built by real people who show up every day.</p>
+        <p class="text-slg-muted text-xs font-label uppercase tracking-[0.22em]">
+          2/70 Ingham Rd · West End, QLD
+        </p>
       </div>
 
       <!-- Quick Links -->
       <div>
-        <h3 class="font-bold text-white mb-4 uppercase tracking-widest text-sm">Quick Links</h3>
-        <ul class="space-y-2">
+        <h2 class="font-label font-semibold text-slg-sky mb-4 uppercase tracking-[0.28em] text-xs">Quick Links</h2>
+        <ul class="space-y-2.5">
           {[
             { label: 'Timetable', href: '/timetable' },
-            { label: 'Prices', href: '/prices' },
-            { label: 'Free Trial', href: '/book-trial' },
             { label: 'Kids & Teens', href: '/kids' },
-            { label: 'Private Training', href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=footer' },
+            { label: 'Prices', href: '/prices' },
+            { label: 'Recovery', href: '/recovery' },
+            { label: 'Fight Night', href: '/fight' },
             { label: 'About', href: '/about' },
             { label: 'Contact', href: '/contact' },
-          ].map(link => (
+          ].map((link) => (
             <li>
-              <a href={link.href} class="text-white/70 hover:text-slg-pink transition-colors text-sm">
+              <a href={link.href} class="text-slg-body hover:text-slg-sky transition-colors text-sm">
                 {link.label}
               </a>
             </li>
@@ -38,17 +53,19 @@
         </ul>
       </div>
 
-      <!-- Programs -->
+      <!-- More -->
       <div>
-        <h3 class="font-bold text-white mb-4 uppercase tracking-widest text-sm">Programs</h3>
-        <ul class="space-y-2">
+        <h2 class="font-label font-semibold text-slg-sky mb-4 uppercase tracking-[0.28em] text-xs">More</h2>
+        <ul class="space-y-2.5">
           {[
-            { label: 'Recovery', href: '/recovery' },
+            { label: 'Book a Trial', href: '/book-trial' },
+            { label: 'Private Training', href: 'https://pt.soullabgym.com/?utm_source=soullabgym.com&utm_medium=website&utm_campaign=footer' },
+            { label: 'Kids Grading', href: '/grading' },
             { label: 'Gallery', href: '/gallery' },
-            { label: 'Testimonials', href: '/testimonials' },
-          ].map(link => (
+            { label: 'Reviews', href: '/testimonials' },
+          ].map((link) => (
             <li>
-              <a href={link.href} class="text-white/70 hover:text-slg-pink transition-colors text-sm">
+              <a href={link.href} class="text-slg-body hover:text-slg-sky transition-colors text-sm">
                 {link.label}
               </a>
             </li>
@@ -58,57 +75,54 @@
 
       <!-- Contact -->
       <div>
-        <h3 class="font-bold text-white mb-4 uppercase tracking-widest text-sm">Contact</h3>
-        <div class="space-y-3">
+        <h2 class="font-label font-semibold text-slg-sky mb-4 uppercase tracking-[0.28em] text-xs">Contact</h2>
+        <div class="space-y-4">
           <div>
-            <p class="text-xs text-white/40 uppercase tracking-wider mb-1">Phone</p>
-            <a href="tel:0432558304" class="text-white/60 hover:text-slg-pink transition-colors">
+            <p class="font-label text-xs text-slg-muted uppercase tracking-[0.24em] mb-1">Phone</p>
+            <a href="tel:0432558304" class="text-slg-bone hover:text-slg-sky transition-colors text-sm font-medium">
               0432 558 304
             </a>
           </div>
           <div>
-            <p class="text-xs text-white/40 uppercase tracking-wider mb-1">Email</p>
-            <a href="mailto:soullabgym@gmail.com" class="text-white/60 hover:text-slg-pink transition-colors">
+            <p class="font-label text-xs text-slg-muted uppercase tracking-[0.24em] mb-1">Email</p>
+            <a href="mailto:soullabgym@gmail.com" class="text-slg-bone hover:text-slg-sky transition-colors text-sm font-medium">
               soullabgym@gmail.com
             </a>
           </div>
           <div>
-            <p class="text-xs text-white/40 uppercase tracking-wider mb-1">Address</p>
-            <p class="text-white/60">2/70 Ingham Road<br />West End, QLD</p>
+            <p class="font-label text-xs text-slg-muted uppercase tracking-[0.24em] mb-1">Address</p>
+            <p class="text-slg-body text-sm">2/70 Ingham Road<br />West End, QLD 4810</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Social & Bottom -->
-    <div class="border-t border-white/10 pt-8">
-      <div class="flex flex-col sm:flex-row justify-between items-center gap-8">
-        <!-- Social Links -->
-        <div class="flex items-center gap-6">
-          <a href="https://facebook.com/soullabgym" target="_blank" rel="noopener" class="text-white/70 hover:text-slg-pink transition-colors">
-            <span class="text-sm font-semibold uppercase tracking-wider">Facebook</span>
+    <!-- Social & CTA -->
+    <div class="border-t border-slg-line pt-8">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-5 font-label font-semibold text-xs uppercase tracking-[0.24em]">
+          <a href="https://facebook.com/soullabgym" target="_blank" rel="noopener" class="text-slg-bone hover:text-slg-sky transition-colors">
+            Facebook
           </a>
-          <a href="https://instagram.com/soul.lab.gym" target="_blank" rel="noopener" class="text-white/70 hover:text-slg-pink transition-colors">
-            <span class="text-sm font-semibold uppercase tracking-wider">Instagram</span>
+          <span class="text-slg-steel" aria-hidden="true">|</span>
+          <a href="https://instagram.com/soul.lab.gym" target="_blank" rel="noopener" class="text-slg-bone hover:text-slg-sky transition-colors">
+            Instagram
           </a>
-          <a href="https://youtube.com/@soullabgym" target="_blank" rel="noopener" class="text-white/70 hover:text-slg-pink transition-colors">
-            <span class="text-sm font-semibold uppercase tracking-wider">YouTube</span>
+          <span class="text-slg-steel" aria-hidden="true">|</span>
+          <a href="https://youtube.com/@soullabgym" target="_blank" rel="noopener" class="text-slg-bone hover:text-slg-sky transition-colors">
+            YouTube
           </a>
         </div>
 
-        <!-- CTA -->
-        <a
-          href="https://soullabgymoffer.com/offer"
-          class="bg-slg-pink hover:bg-slg-pink-hover text-white font-bold text-sm uppercase tracking-wide px-8 py-3 transition-colors"
-        >
-          Claim Your Free Trial
+        <a href="https://soullabgymoffer.com/offer" class="btn-pink">
+          Book your {TRIAL_OFFER}
         </a>
       </div>
 
       <!-- Copyright -->
-      <div class="text-center mt-8 pt-8 border-t border-white/10">
-        <p class="text-white/40 text-xs">
-          © {new Date().getFullYear()} Soul Lab Gym. All rights reserved. <a href="/" class="hover:text-slg-pink transition-colors">Townsville, QLD</a>
+      <div class="text-center mt-8 pt-8 border-t border-slg-line">
+        <p class="text-slg-muted text-xs font-label uppercase tracking-[0.22em]">
+          © {new Date().getFullYear()} Soul Lab Gym · Townsville, QLD · <a href="/" class="text-slg-sky underline underline-offset-4 hover:text-slg-bone transition-colors">soullabgym.com</a>
         </p>
       </div>
     </div>

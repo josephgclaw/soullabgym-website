@@ -1,123 +1,428 @@
 @import "tailwindcss";
 
-/* Soul Lab Gym Design Tokens (Tailwind v4 @theme) */
-@theme {
-  /* BATL fight-night sub-brand (used on /fight only) */
-  --color-batl-blue: #6CC6FF;
-  --color-batl-bone: #ECE6DA;
+/* ==========================================================================
+   Soul Lab Gym Self-Hosted Brand Fonts (latin + latin-ext, font-display: swap)
+   ========================================================================== */
 
-  /* Brand colours */
-  --color-slg-dark: #0E0E0E;
-  --color-slg-bone: #F8F5F0;
-  --color-slg-pink: #EC4899;
-  --color-slg-pink-hover: #D4318A;
-  --color-slg-gold: #C9962B;
-  --color-slg-gold-hover: #A67D22;
-  --color-slg-silver: #C8CCD0;
-  --color-slg-text-light: #F0EDE8;
-  --color-slg-text-dark: #1A1A1A;
-  --color-footer-dark: #080808;
-
-  /* Typography */
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-serif: 'Instrument Serif', serif;
-  --font-body: 'Inter', sans-serif;
+/* Anton 400 (Headlines, titles, times, prices - uppercase) */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Anton-Regular.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Anton-Regular.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* CSS variables for non-Tailwind usage */
+/* Archivo SemiBold Expanded Black Italic (Wordmark / program names, sparingly) */
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url('/fonts/ArchivoSemiBoldExpanded-BlackItalic.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url('/fonts/ArchivoSemiBoldExpanded-BlackItalic.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Barlow Condensed 500, 600, 700 (Labels, nav, buttons, details) */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/BarlowCondensed-Medium.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/BarlowCondensed-Medium.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/BarlowCondensed-SemiBold.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/BarlowCondensed-SemiBold.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/BarlowCondensed-Bold.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/BarlowCondensed-Bold.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Barlow 400, 500, 600 (Body copy) */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Barlow-Regular.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Barlow-Regular.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Barlow-Medium.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Barlow-Medium.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Barlow-SemiBold.latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Barlow-SemiBold.latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   Soul Lab Gym Brand Kit Tokens (Tailwind v4 @theme)
+   ========================================================================== */
+@theme {
+  /* Core brand swatches (Blue + Pink duo scheme) */
+  --color-slg-night: #090C12;
+  --color-slg-bone: #EEE8DC;
+  --color-slg-sky: #6BB6F2;
+  --color-slg-pink: #FF7AB8;
+  --color-slg-steel: #8B93A1;
+
+  /* Supporting layout colours from brand kit */
+  --color-slg-line: #2A303B;
+  --color-slg-muted: #A3AAB6;
+  --color-slg-body: #CFCAC0;
+  --color-slg-surface: #10141C;
+  --color-slg-tile: #131824;
+  --color-slg-paper: #F5F1E9;
+  --color-slg-ink: #12151C;
+  --color-slg-ink-muted: #5A6170;
+  --color-slg-paper-line: #B9B3A8;
+
+  /* Typography */
+  --font-display: 'Anton', sans-serif;
+  --font-headline: 'Anton', sans-serif;
+  --font-wordmark: 'Archivo', sans-serif;
+  --font-label: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-sans: 'Barlow', sans-serif;
+}
+
 :root {
-  --slg-dark: #0E0E0E;
-  --slg-bone: #F8F5F0;
-  --slg-pink: #EC4899;
-  --slg-pink-hover: #D4318A;
-  --slg-gold: #C9962B;
-  --slg-gold-hover: #A67D22;
-  --slg-text-light: #F0EDE8;
-  --slg-text-dark: #1A1A1A;
-  --footer-dark: #080808;
+  --slg-night: #090C12;
+  --slg-bone: #EEE8DC;
+  --slg-sky: #6BB6F2;
+  --slg-pink: #FF7AB8;
+  --slg-steel: #8B93A1;
+  --slg-line: #2A303B;
+  --slg-muted: #A3AAB6;
+  --slg-body: #CFCAC0;
+  --slg-surface: #10141C;
+  --slg-tile: #131824;
+  --slg-paper: #F5F1E9;
+  --slg-ink: #12151C;
+  --slg-ink-muted: #5A6170;
+  --slg-paper-line: #B9B3A8;
+  --slg-bg-glow-duo:
+    radial-gradient(ellipse 80% 40% at 50% 0%, #6BB6F22E, transparent 70%),
+    radial-gradient(ellipse 80% 30% at 50% 100%, #FF7AB81F, transparent 70%),
+    #090C12;
+}
+
+html {
+  background-color: var(--slg-night);
+  color: var(--slg-bone);
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--slg-text-dark);
-}
-
-.font-display {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Barlow', sans-serif;
   font-weight: 400;
-  letter-spacing: 0.05em;
+  line-height: 1.55;
+  background-color: var(--slg-night);
+  color: var(--slg-bone);
 }
 
-.font-serif {
-  font-family: 'Instrument Serif', serif;
+/* ==========================================================================
+   Brand Kit Typography & Layout Primitives
+   ========================================================================== */
+
+@layer components {
+  .font-display,
+  .slg-headline {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  .slg-wordmark {
+    font-family: 'Archivo', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .slg-label,
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--slg-sky);
+  }
+
+  .eyebrow-pink {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--slg-pink);
+  }
+
+  .eyebrow-light {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--slg-ink-muted);
+  }
+
+  /* Brand kit hero glow (subtle Sky Blue top + Hot Pink bottom over Night) */
+  .slg-hero-glow {
+    background: var(--slg-bg-glow-duo);
+  }
+
+  /* Thick Bone horizontal bar (kit lock-up) */
+  .slg-bar {
+    display: block;
+    height: 6px;
+    background-color: var(--slg-bone);
+  }
+
+  .slg-bar-ink {
+    display: block;
+    height: 5px;
+    background-color: var(--slg-ink);
+  }
+
+  /* Dual brand stripe (8px Sky Blue + 4px Hot Pink) */
+  .slg-stripe {
+    height: 12px;
+    background: linear-gradient(to bottom, #6BB6F2 0, #6BB6F2 8px, #FF7AB8 8px, #FF7AB8 12px);
+  }
+
+  /* Steel pipe separator */
+  .slg-sep {
+    color: var(--slg-steel);
+    font-family: 'Anton', sans-serif;
+  }
+
+  /* ==========================================================================
+     Buttons (Flat, sharp geometry, WCAG AA >= 4.5:1 contrast on every state)
+     ========================================================================== */
+
+  .btn-primary,
+  .btn-pink,
+  .btn-ghost,
+  .btn-dark,
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  /* Sky Blue fill + Night text (8.95:1 contrast) */
+  .btn-primary {
+    background-color: var(--slg-sky);
+    color: var(--slg-night);
+    border: 2px solid var(--slg-sky);
+  }
+  .btn-primary:hover {
+    background-color: var(--slg-bone);
+    border-color: var(--slg-bone);
+    color: var(--slg-night);
+  }
+
+  /* Hot Pink fill + Night text (8.13:1 contrast) */
+  .btn-pink {
+    background-color: var(--slg-pink);
+    color: var(--slg-night);
+    border: 2px solid var(--slg-pink);
+  }
+  .btn-pink:hover {
+    background-color: var(--slg-bone);
+    border-color: var(--slg-bone);
+    color: var(--slg-night);
+  }
+
+  /* Ghost on dark: Bone text + Steel border (16.04:1 text contrast) */
+  .btn-ghost {
+    background-color: rgba(9, 12, 18, 0.55);
+    color: var(--slg-bone);
+    border: 2px solid var(--slg-steel);
+  }
+  .btn-ghost:hover {
+    border-color: var(--slg-sky);
+    background-color: var(--slg-tile);
+    color: var(--slg-bone);
+  }
+
+  /* Night fill + Bone text (16.04:1 contrast) */
+  .btn-dark {
+    background-color: var(--slg-night);
+    color: var(--slg-bone);
+    border: 2px solid var(--slg-night);
+  }
+  .btn-dark:hover {
+    background-color: var(--slg-tile);
+    border-color: var(--slg-tile);
+    color: var(--slg-bone);
+  }
+
+  /* Outline on light (Bone/Paper): Ink text + Ink border (16.21:1 contrast) */
+  .btn-light {
+    background-color: transparent;
+    color: var(--slg-ink);
+    border: 2px solid var(--slg-ink);
+  }
+  .btn-light:hover {
+    background-color: var(--slg-night);
+    border-color: var(--slg-night);
+    color: var(--slg-bone);
+  }
+
+  /* Accessible skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 12px 20px;
+    background-color: var(--slg-sky);
+    color: var(--slg-night);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .skip-link:focus {
+    left: 12px;
+    top: 12px;
+  }
 }
 
-/* Subtle grain texture utility */
-.texture-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--slg-sky);
+  outline-offset: 2px;
 }
-
-/* Dark section helper */
-.section-dark {
-  background-color: var(--slg-dark);
-  color: var(--slg-text-light);
-}
-
-
-/* ---------- Dark pages (timetable, prices) ---------- */
-html[data-theme="dark"] body { color: var(--slg-text-light); }
-
-/* Subtle floating pink specks, like dust under gym lights. Pure CSS, no images. */
-.bg-stars { position: relative; isolation: isolate; }
-.bg-stars::before, .bg-stars::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-repeat: repeat;
-}
-.bg-stars::before {
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(236,72,153,.9) 50%, transparent 52%),
-    radial-gradient(1px 1px at 48% 8%, rgba(236,72,153,.7) 50%, transparent 52%),
-    radial-gradient(2px 2px at 83% 27%, rgba(236,72,153,.85) 50%, transparent 52%),
-    radial-gradient(1px 1px at 68% 62%, rgba(236,72,153,.6) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 24% 77%, rgba(236,72,153,.8) 50%, transparent 52%),
-    radial-gradient(1px 1px at 92% 85%, rgba(236,72,153,.6) 50%, transparent 52%),
-    radial-gradient(1px 1px at 6% 52%, rgba(236,72,153,.55) 50%, transparent 52%);
-  background-size: 640px 520px;
-  opacity: .9;
-  animation: stars-drift 28s linear infinite;
-}
-.bg-stars::after {
-  background-image:
-    radial-gradient(1px 1px at 33% 40%, rgba(255,255,255,.55) 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 76% 12%, rgba(236,72,153,.75) 50%, transparent 52%),
-    radial-gradient(1px 1px at 58% 88%, rgba(236,72,153,.6) 50%, transparent 52%),
-    radial-gradient(1px 1px at 15% 95%, rgba(255,255,255,.35) 50%, transparent 52%),
-    radial-gradient(2px 2px at 95% 55%, rgba(236,72,153,.7) 50%, transparent 52%);
-  background-size: 820px 700px;
-  opacity: .8;
-  animation: stars-drift 40s linear infinite reverse;
-}
-@keyframes stars-drift { from { background-position: 0 0; } to { background-position: 0 -700px; } }
-@media (prefers-reduced-motion: reduce) { .bg-stars::before, .bg-stars::after { animation: none; } }
 
 /* Fade-up on scroll (elements with [data-reveal]) */
-[data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
-[data-reveal].is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
-
-/* ---------- Shared buttons + labels (used on home, timetable, prices, kids) ---------- */
-.btn-pink, .btn-ghost, .btn-dark, .btn-light {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
-  font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
-  padding: 15px 30px; border-radius: 999px; white-space: nowrap;
-  transition: background .15s, color .15s, border-color .15s, transform .15s, box-shadow .15s;
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.btn-pink { background: #EC4899; color: #fff; box-shadow: 0 10px 30px -10px rgba(236,72,153,.6); }
-.btn-pink:hover { background: #D4318A; transform: translateY(-1px); }
-.btn-ghost { border: 1px solid rgba(255,255,255,.28); color: #fff; }
-.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.06); }
-.btn-dark { background: #0E0E0E; color: #fff; }
-.btn-dark:hover { background: #000; transform: translateY(-1px); }
-.btn-light { border: 1px solid rgba(14,14,14,.3); color: #0E0E0E; }
-.btn-light:hover { border-color: #0E0E0E; background: rgba(14,14,14,.05); }
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #EC4899; }
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

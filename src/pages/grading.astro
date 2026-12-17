@@ -1,110 +1,117 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import TrialCta from '../components/TrialCta.astro';
+import { getAssetImage } from '../lib/images';
+
+const gradingShirtImg = getAssetImage('/photos/grading-shirt-2026.jpg');
 ---
 
 <Layout
-  title="Belt Grading System — Soul Lab Gym Townsville"
+  title="Belt Grading System | Soul Lab Gym Townsville"
   description="Soul Lab Gym's Muay Thai belt grading system for kids and adults. Learn about belt progression, advancement criteria, and sign up for the next grading."
 >
   <Nav />
 
-  <div>
-
+  <main id="main-content">
     <!-- HERO -->
-    <section class="py-20 bg-slg-dark relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute inset-0 bg-gradient-to-br from-slg-pink/30 to-transparent"></div>
-      </div>
-      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-block bg-slg-pink text-white text-xs font-semibold uppercase tracking-widest px-4 py-2 mb-6">
-          Kids Program
-        </div>
-        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display uppercase text-white mb-6 leading-tight">
-          Belt Grading<br /><span class="text-slg-pink">System</span>
+    <section class="slg-hero-glow border-b border-slg-line py-20 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="slg-label text-slg-sky mb-4">Kids Program · Soul Lab Gym</p>
+        <h1 class="slg-headline text-6xl sm:text-7xl lg:text-8xl text-slg-bone mb-5">
+          Belt Grading <span class="text-slg-sky">System</span>
         </h1>
-        <p class="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
-          A structured pathway from beginner to mastery. Every rank earned at Soul Lab reflects real growth — in technique, discipline, and character.
+        <span class="slg-bar w-36 sm:w-48 mx-auto mb-6" aria-hidden="true"></span>
+        <p class="text-slg-body text-lg leading-relaxed max-w-2xl mx-auto">
+          A structured pathway from beginner to mastery. Every rank earned at Soul Lab reflects real growth in technique, discipline and character.
         </p>
         <div class="mt-10">
-          <a href="#next-grading" class="inline-block bg-slg-pink hover:bg-slg-pink-hover text-white font-bold text-sm uppercase tracking-wide px-8 py-4 transition-colors">
-            Next Grading
-          </a>
+          <a href="#next-grading" class="btn-pink">Next Grading</a>
         </div>
       </div>
     </section>
 
     <!-- NEXT GRADING -->
-    <section id="next-grading" class="py-20 bg-slg-bone">
+    <section id="next-grading" class="py-20 bg-slg-paper text-slg-ink border-b border-slg-paper-line">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Next grading info -->
-        <div class="text-center mb-14">
-          <div class="inline-block bg-slg-pink text-white text-xs font-semibold uppercase tracking-widest px-4 py-2 mb-6">
-            Coming Up
-          </div>
-          <h2 class="text-4xl font-display uppercase text-slg-text-dark mb-4">Next Grading</h2>
-          <p class="text-slg-text-dark/70 max-w-xl mx-auto">Next grading: 2027, date TBC.</p>
+        <div class="text-center mb-12">
+          <p class="slg-label text-slg-ink-muted mb-3">Coming Up</p>
+          <h2 class="slg-headline text-5xl text-slg-ink mb-4">Next Grading</h2>
+          <p class="text-slg-ink max-w-xl mx-auto">Next grading: 2027, date TBC.</p>
         </div>
 
-        <!-- Price + Shirt -->
-        <div class="bg-slg-text-dark text-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 items-center">
+        <!-- Price + Shirt (price $45 unchanged) -->
+        <div class="bg-slg-night text-slg-bone border border-slg-line grid grid-cols-1 sm:grid-cols-2 items-center">
           <div class="p-8 text-center">
-            <div class="text-xs uppercase tracking-widest text-white/60 mb-2">Grading Fee</div>
-            <div class="font-display text-5xl uppercase mb-2">$45</div>
-            <p class="text-white/70 text-sm">Includes your official Soul Lab grading t-shirt</p>
+            <div class="slg-label text-slg-sky mb-2">Grading Fee</div>
+            <div class="slg-headline text-6xl text-slg-bone mb-3">$45</div>
+            <p class="text-slg-body text-sm">Includes your official Soul Lab grading t-shirt</p>
           </div>
-          <img src="/photos/grading-shirt-2026.jpg" alt="Soul Lab Gym grading t-shirt, black with orange trim, Engineered for Combat on the back" class="w-full h-full object-cover" loading="lazy" />
+          <div class="overflow-hidden aspect-square sm:aspect-auto sm:h-full border-t sm:border-t-0 sm:border-l border-slg-line">
+            <Image
+              src={gradingShirtImg}
+              alt="Soul Lab Gym grading t-shirt, black with orange trim, Engineered for Combat on the back"
+              widths={[400, 680]}
+              sizes="(min-width: 640px) 380px, 94vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
+          </div>
         </div>
-
       </div>
     </section>
 
-    <!-- BELT PROGRESSION -->
-    <section class="py-20 bg-slg-bone">
+    <!-- BELT PROGRESSION (belt colours are content and preserved) -->
+    <section class="py-20 bg-slg-paper text-slg-ink border-b border-slg-paper-line">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-display uppercase text-slg-text-dark mb-4">Belt Progression</h2>
-          <p class="text-slg-text-dark/70 max-w-xl mx-auto">Each age group has its own pathway. Students progress through 4 ranks within each belt before advancing to the next level.</p>
+        <div class="text-center mb-14">
+          <p class="slg-label text-slg-ink-muted mb-3">The Ladder</p>
+          <h2 class="slg-headline text-5xl text-slg-ink mb-4">Belt Progression</h2>
+          <p class="text-slg-ink max-w-xl mx-auto">
+            Each age group has its own pathway. Students progress through 4 ranks within each belt before advancing to the next level.
+          </p>
         </div>
 
         <div class="space-y-6">
-
           <!-- Ages 4-7 -->
-          <div class="border-l-4 border-yellow-400 bg-white shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-yellow-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="border border-slg-paper-line border-l-[6px] border-l-yellow-400 bg-white overflow-hidden">
+            <div class="px-6 py-4 bg-yellow-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slg-paper-line">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-yellow-700">Ages 4–7</span>
-                <h3 class="text-xl font-display uppercase text-slg-text-dark mt-1">White → Yellow</h3>
+                <span class="font-label text-xs font-bold uppercase tracking-[0.24em] text-yellow-800">Ages 4–7</span>
+                <h3 class="slg-headline text-2xl text-slg-ink mt-1">White → Yellow</h3>
               </div>
-              <span class="text-sm text-slg-text-dark/60 italic">Foundation · Basic Skills · Enjoyment · Safety</span>
+              <span class="text-sm text-slg-ink-muted">Foundation · Basic Skills · Enjoyment · Safety</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-slg-text-dark text-white">
-                    <th class="px-4 py-3 text-left font-bold uppercase tracking-wide">Belt</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 1</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 2</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 3</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 4</th>
+                  <tr class="bg-slg-night text-slg-bone font-label uppercase tracking-[0.18em]">
+                    <th class="px-4 py-3 text-left font-semibold">Belt</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 1</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 2</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 3</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 4</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="border-b border-gray-100">
-                    <td class="px-4 py-3 font-bold text-slg-text-dark">White</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Beginner entry</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Foundational skills</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Improvement shown</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Ready for Yellow 1</td>
+                  <tr class="border-b border-slg-paper-line/50">
+                    <td class="px-4 py-3 font-semibold text-slg-ink">White</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Beginner entry</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Foundational skills</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Improvement shown</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Ready for Yellow 1</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 font-bold text-yellow-600">Yellow</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Yellow 1</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Yellow 2</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Yellow 3</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Yellow 4 ✓</td>
+                    <td class="px-4 py-3 font-semibold text-yellow-700">Yellow</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Yellow 1</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Yellow 2</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Yellow 3</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Yellow 4 ✓</td>
                   </tr>
                 </tbody>
               </table>
@@ -112,39 +119,39 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <!-- Ages 7-10 -->
-          <div class="border-l-4 border-blue-500 bg-white shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-blue-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="border border-slg-paper-line border-l-[6px] border-l-blue-500 bg-white overflow-hidden">
+            <div class="px-6 py-4 bg-blue-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slg-paper-line">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-blue-700">Ages 7–10</span>
-                <h3 class="text-xl font-display uppercase text-slg-text-dark mt-1">Orange → Blue</h3>
+                <span class="font-label text-xs font-bold uppercase tracking-[0.24em] text-blue-800">Ages 7–10</span>
+                <h3 class="slg-headline text-2xl text-slg-ink mt-1">Orange → Blue</h3>
               </div>
-              <span class="text-sm text-slg-text-dark/60 italic">Skill Building · Consistency · Increasing Difficulty</span>
+              <span class="text-sm text-slg-ink-muted">Skill Building · Consistency · Increasing Difficulty</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-slg-text-dark text-white">
-                    <th class="px-4 py-3 text-left font-bold uppercase tracking-wide">Belt</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 1</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 2</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 3</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 4</th>
+                  <tr class="bg-slg-night text-slg-bone font-label uppercase tracking-[0.18em]">
+                    <th class="px-4 py-3 text-left font-semibold">Belt</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 1</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 2</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 3</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 4</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="border-b border-gray-100">
-                    <td class="px-4 py-3 font-bold text-orange-500">Orange</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Orange 1</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Orange 2</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Orange 3</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Ready for Blue</td>
+                  <tr class="border-b border-slg-paper-line/50">
+                    <td class="px-4 py-3 font-semibold text-orange-700">Orange</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Orange 1</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Orange 2</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Orange 3</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Ready for Blue</td>
                   </tr>
                   <tr>
-                    <td class="px-4 py-3 font-bold text-blue-500">Blue</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Blue 1</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Blue 2</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Blue 3</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Blue 4 ✓</td>
+                    <td class="px-4 py-3 font-semibold text-blue-700">Blue</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Blue 1</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Blue 2</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Blue 3</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Blue 4 ✓</td>
                   </tr>
                 </tbody>
               </table>
@@ -152,32 +159,32 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <!-- Ages 10-13 -->
-          <div class="border-l-4 border-green-500 bg-white shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-green-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="border border-slg-paper-line border-l-[6px] border-l-green-500 bg-white overflow-hidden">
+            <div class="px-6 py-4 bg-green-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slg-paper-line">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-green-700">Ages 10–13</span>
-                <h3 class="text-xl font-display uppercase text-slg-text-dark mt-1">Green</h3>
+                <span class="font-label text-xs font-bold uppercase tracking-[0.24em] text-green-800">Ages 10–13</span>
+                <h3 class="slg-headline text-2xl text-slg-ink mt-1">Green</h3>
               </div>
-              <span class="text-sm text-slg-text-dark/60 italic">Mastery · Technique Refinement · Leadership</span>
+              <span class="text-sm text-slg-ink-muted">Mastery · Technique Refinement · Leadership</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-slg-text-dark text-white">
-                    <th class="px-4 py-3 text-left font-bold uppercase tracking-wide">Belt</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 1</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 2</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 3</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 4</th>
+                  <tr class="bg-slg-night text-slg-bone font-label uppercase tracking-[0.18em]">
+                    <th class="px-4 py-3 text-left font-semibold">Belt</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 1</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 2</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 3</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 4</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="px-4 py-3 font-bold text-green-600">Green</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Green 1</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Green 2</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Green 3</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Green 4 ✓</td>
+                    <td class="px-4 py-3 font-semibold text-green-700">Green</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Green 1</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Green 2</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Green 3</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Green 4 ✓</td>
                   </tr>
                 </tbody>
               </table>
@@ -185,32 +192,32 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <!-- Ages 13-16 -->
-          <div class="border-l-4 border-red-500 bg-white shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-red-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="border border-slg-paper-line border-l-[6px] border-l-red-500 bg-white overflow-hidden">
+            <div class="px-6 py-4 bg-red-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slg-paper-line">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-red-700">Ages 13–16</span>
-                <h3 class="text-xl font-display uppercase text-slg-text-dark mt-1">Red</h3>
+                <span class="font-label text-xs font-bold uppercase tracking-[0.24em] text-red-800">Ages 13–16</span>
+                <h3 class="slg-headline text-2xl text-slg-ink mt-1">Red</h3>
               </div>
-              <span class="text-sm text-slg-text-dark/60 italic">Advanced Techniques · Mentoring · Discipline</span>
+              <span class="text-sm text-slg-ink-muted">Advanced Techniques · Mentoring · Discipline</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-slg-text-dark text-white">
-                    <th class="px-4 py-3 text-left font-bold uppercase tracking-wide">Belt</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 1</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 2</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 3</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 4</th>
+                  <tr class="bg-slg-night text-slg-bone font-label uppercase tracking-[0.18em]">
+                    <th class="px-4 py-3 text-left font-semibold">Belt</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 1</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 2</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 3</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 4</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="px-4 py-3 font-bold text-red-600">Red</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Red 1</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Red 2</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Red 3</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Red 4 → Adult ✓</td>
+                    <td class="px-4 py-3 font-semibold text-red-700">Red</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Red 1</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Red 2</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Red 3</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Red 4 → Adult ✓</td>
                   </tr>
                 </tbody>
               </table>
@@ -218,56 +225,56 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <!-- Adults -->
-          <div class="border-l-4 border-slg-text-dark bg-white shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-gray-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="border border-slg-paper-line border-l-[6px] border-l-slg-night bg-white overflow-hidden">
+            <div class="px-6 py-4 bg-slg-paper flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slg-paper-line">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-slg-text-dark">Adults</span>
-                <h3 class="text-xl font-display uppercase text-slg-text-dark mt-1">Black</h3>
+                <span class="font-label text-xs font-bold uppercase tracking-[0.24em] text-slg-ink">Adults</span>
+                <h3 class="slg-headline text-2xl text-slg-ink mt-1">Black</h3>
               </div>
-              <span class="text-sm text-slg-text-dark/60 italic">Mastery · Leadership · Continuous Improvement</span>
+              <span class="text-sm text-slg-ink-muted">Mastery · Leadership · Continuous Improvement</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="bg-slg-text-dark text-white">
-                    <th class="px-4 py-3 text-left font-bold uppercase tracking-wide">Belt</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 1</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 2</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 3</th>
-                    <th class="px-4 py-3 text-center font-bold uppercase tracking-wide">Rank 4+</th>
+                  <tr class="bg-slg-night text-slg-bone font-label uppercase tracking-[0.18em]">
+                    <th class="px-4 py-3 text-left font-semibold">Belt</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 1</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 2</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 3</th>
+                    <th class="px-4 py-3 text-center font-semibold">Rank 4+</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="px-4 py-3 font-bold text-slg-text-dark">Black</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Black 1</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Black 2</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Black 3</td>
-                    <td class="px-4 py-3 text-center text-slg-text-dark/70">Black 4+ Mastery</td>
+                    <td class="px-4 py-3 font-semibold text-slg-ink">Black</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Black 1</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Black 2</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Black 3</td>
+                    <td class="px-4 py-3 text-center text-slg-ink-muted">Black 4+ Mastery</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
     <!-- ADVANCEMENT CRITERIA -->
-    <section class="py-20 bg-slg-dark">
+    <section class="py-20 bg-slg-night">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-display uppercase text-white mb-4">How You Advance</h2>
-          <p class="text-white/60 max-w-xl mx-auto">Grading isn't just about technique — it's about showing up, improving, and being the kind of student who makes the team better.</p>
+        <div class="text-center mb-14">
+          <p class="slg-label text-slg-sky mb-3">Criteria</p>
+          <h2 class="slg-headline text-5xl text-slg-bone mb-4">How You Advance</h2>
+          <p class="text-slg-body max-w-xl mx-auto">
+            Grading isn't just about technique. It's about showing up, improving, and being the kind of student who makes the team better.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-          <!-- Rank Advancement -->
-          <div class="border border-white/10 p-8">
-            <div class="inline-block bg-slg-pink text-white text-xs font-bold uppercase tracking-widest px-3 py-1 mb-6">Within Same Belt</div>
-            <h3 class="text-2xl font-display uppercase text-white mb-6">Rank Advancement</h3>
+          <div class="bg-slg-surface border border-slg-line border-t-4 border-t-slg-sky p-8">
+            <p class="slg-label text-slg-sky mb-3">Within Same Belt</p>
+            <h3 class="slg-headline text-3xl text-slg-bone mb-6">Rank Advancement</h3>
             <ul class="space-y-4">
               {[
                 'Consistent attendance',
@@ -276,23 +283,18 @@ import Footer from '../components/Footer.astro';
                 'Meets age-appropriate skill checkpoints',
                 'Positive attitude and teamwork',
                 'Instructor sign-off',
-              ].map((item) => (
+              ].map((item, i) => (
                 <li class="flex items-start gap-3">
-                  <span class="text-slg-pink mt-0.5 flex-shrink-0">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                    </svg>
-                  </span>
-                  <span class="text-white/80">{item}</span>
+                  <span class:list={['w-1.5 h-4 mt-1 shrink-0', i % 2 === 0 ? 'bg-slg-sky' : 'bg-slg-pink']} aria-hidden="true"></span>
+                  <span class="text-slg-body">{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <!-- Belt Advancement -->
-          <div class="border border-slg-pink/40 p-8">
-            <div class="inline-block bg-slg-pink text-white text-xs font-bold uppercase tracking-widest px-3 py-1 mb-6">Next Belt Level</div>
-            <h3 class="text-2xl font-display uppercase text-white mb-6">Belt Advancement</h3>
+          <div class="bg-slg-surface border border-slg-line border-t-4 border-t-slg-pink p-8">
+            <p class="slg-label text-slg-pink mb-3">Next Belt Level</p>
+            <h3 class="slg-headline text-3xl text-slg-bone mb-6">Belt Advancement</h3>
             <ul class="space-y-4">
               {[
                 'Completion of all 4 ranks in current belt',
@@ -300,25 +302,19 @@ import Footer from '../components/Footer.astro';
                 'Demonstrated readiness for next difficulty level',
                 'Meets age progression guidelines',
                 'Formal belt testing',
-              ].map((item) => (
+              ].map((item, i) => (
                 <li class="flex items-start gap-3">
-                  <span class="text-slg-pink mt-0.5 flex-shrink-0">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                    </svg>
-                  </span>
-                  <span class="text-white/80">{item}</span>
+                  <span class:list={['w-1.5 h-4 mt-1 shrink-0', i % 2 === 0 ? 'bg-slg-pink' : 'bg-slg-sky']} aria-hidden="true"></span>
+                  <span class="text-slg-body">{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-
         </div>
       </div>
     </section>
-
-  </div>
+    <TrialCta />
+  </main>
 
   <Footer />
-
 </Layout>

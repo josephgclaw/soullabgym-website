@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { TRIAL_OFFER } from '../data/trial';
+---
+
+<Layout
+  title="Page Not Found | Soul Lab Gym"
+  description="That page could not be found. Head back to Soul Lab Gym for our timetable, prices, or a free trial class."
+  noindex={true}
+>
+  <Nav />
+
+  <main id="main-content" class="slg-hero-glow min-h-[70vh] flex items-center justify-center py-24 px-4 sm:px-6 lg:px-8 border-b border-slg-line">
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="slg-label text-slg-sky mb-4">Error 404 · Soul Lab Gym</p>
+      <h1 class="slg-headline text-6xl sm:text-8xl text-slg-bone mb-5">
+        Page Not Found
+      </h1>
+      <span class="slg-bar w-40 sm:w-56 mx-auto mb-6" aria-hidden="true"></span>
+      <p class="slg-label text-slg-bone mb-6">Wrong corner of the gym</p>
+      <p class="text-slg-body text-base sm:text-lg max-w-lg mx-auto mb-10">
+        That link does not lead anywhere. Head back to the home page, check the class timetable, or book {TRIAL_OFFER}.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/timetable" class="btn-ghost">Class Timetable</a>
+        <a href="/book-trial" class="btn-pink">Book a Free Trial</a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
