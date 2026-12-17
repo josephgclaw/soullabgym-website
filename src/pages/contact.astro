@@ -3,6 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { DAYS, SCHEDULE, formatTime, groupByTime } from '../data/schedule';
+import gymRingSparring from '../assets/photos/fresh/gym-ring-sparring.jpg';
+import womensPadworkClass from '../assets/photos/fresh/womens-padwork-class.jpg';
+import communityAdultGroup from '../assets/photos/fresh/community-adult-group.jpg';
+import ptJoeBodyKick from '../assets/photos/fresh/pt-joe-body-kick.jpg';
 
 const classTimes = DAYS.map((day) => {
   const times = groupByTime(SCHEDULE[day]).map((group) => {
@@ -79,10 +83,10 @@ const classTimes = DAYS.map((day) => {
 
         <!-- Photos -->
         <div class="grid grid-cols-2 gap-4">
-          <img src="/photos/gym-wide-shot.jpg" alt="Gym" class="w-full h-48 object-cover" />
-          <img src="/photos/joseph-kids-hero.jpg" alt="Joseph coaching" class="w-full h-48 object-cover" />
-          <img src="/photos/team-photo.jpg" alt="Team" class="w-full h-48 object-cover" />
-          <img src="/photos/kids-with-coach.jpg" alt="Kids with coach" class="w-full h-48 object-cover" />
+          <img src={gymRingSparring.src} alt="Muay Thai ring sparring inside the Soul Lab Gym training floor" class="w-full h-48 object-cover" />
+          <img src={womensPadworkClass.src} alt="Two women training boxing and Muay Thai pad work in class at Soul Lab Gym" class="w-full h-48 object-cover" />
+          <img src={communityAdultGroup.src} alt="Soul Lab Gym adult class community standing together on the tiger floor mat" class="w-full h-48 object-cover" />
+          <img src={ptJoeBodyKick.src} alt="Coach Joseph Gabiola holding Thai pads for a body kick on the Soul Lab Gym mat" class="w-full h-48 object-cover" />
         </div>
       </div>
     </div>

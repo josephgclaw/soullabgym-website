@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import coachingDemoMat from '../assets/photos/fresh/coaching-demo-mat.jpg';
+import joeMongkhonPortrait from '../assets/photos/fresh/joe-mongkhon-portrait.jpg';
+import fightWeighinFaceoff from '../assets/photos/fresh/fight-weighin-faceoff.jpg';
 ---
 
 <Layout
@@ -138,7 +141,7 @@ import Footer from '../components/Footer.astro';
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
         <div class="overflow-hidden aspect-[4/3] border border-white/10">
-          <img src="/photos/about/soul-lab-kids-pads.jpg" alt="Joseph coaching a young student at Soul Lab Gym" class="w-full h-full object-cover" />
+          <img src={coachingDemoMat.src} alt="Coach Joseph Gabiola demonstrating punching technique on pads on the Soul Lab Gym mat" class="w-full h-full object-cover" />
         </div>
         <div>
           <div class="inline-block bg-slg-pink text-white text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4">Soul Lab Gym Today</div>
@@ -198,7 +201,7 @@ import Footer from '../components/Footer.astro';
           <img src="/photos/about/joseph-rain-fight.jpg" alt="Joseph fighting in the rain" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="overflow-hidden aspect-[4/3]">
-          <img src="/photos/about/joseph-ringwalk.jpg" alt="Joseph ring walk with mongkol" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src={joeMongkhonPortrait.src} alt="Joseph Gabiola wearing a traditional Muay Thai Mongkhon under arena spotlights" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="overflow-hidden aspect-[4/3]">
           <img src="/photos/about/joseph-destiny-title-weighin.jpg" alt="Joseph at Destiny Muay Thai title weigh-in" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
@@ -207,7 +210,7 @@ import Footer from '../components/Footer.astro';
           <img src="/photos/about/joseph-knockout-punch.jpg" alt="Joseph landing the finishing punch" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="overflow-hidden aspect-[4/3]">
-          <img src="/photos/about/joseph-flying-knee.jpg" alt="Joseph flying knee" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src={fightWeighinFaceoff.src} alt="Joseph Gabiola facing off with his opponent at an official Muay Thai weigh-in" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="overflow-hidden aspect-[4/3]">
           <img src="/photos/about/joseph-postfight-team.jpg" alt="Joseph with team post-fight" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />

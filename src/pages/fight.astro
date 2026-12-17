@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import fightNightBout from '../assets/photos/fresh/fight-night-bout.jpg';
 
 // ── Battle at the Lab 6 — event details. Edit here when anything changes. ──
 const EVENT = {
@@ -291,7 +292,7 @@ const STRIP = [
       ) : (
         <figure class="poster" data-reveal style="transition-delay:90ms">
           <div class="photo aspect-[4/5] max-w-[440px] mx-auto">
-            <img src="/photos/batl-winner-hand-raised.jpg" alt="Fighter getting his hand raised at Battle at the Lab" style="object-position:center 30%" loading="lazy" />
+            <img src={fightNightBout.src} alt="Coach Joseph Gabiola refereeing two fighters in the ring at Soul Lab Gym Fight Night" style="object-position:center 30%" loading="lazy" />
           </div>
         </figure>
       )}
