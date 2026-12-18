@@ -61,22 +61,23 @@ const STRIP = [
     <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@1,800;1,900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
   </Fragment>
 
-  <!-- Meta Pixel: fight.soullabgym.com -->
+  <!-- Meta Pixel: fight.soullabgym.com (production hosts only; static <noscript> omitted so preview/local hosts never fire facebook.com/tr) -->
   <script is:inline>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2559980727754440');
-    fbq('track', 'PageView');
+    (function() {
+      var allowed = ['pt.soullabgym.com', 'soullabgym.com', 'fight.soullabgym.com'];
+      if (allowed.indexOf(window.location.hostname) === -1) return;
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '2559980727754440');
+      fbq('track', 'PageView');
+    })();
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2559980727754440&ev=PageView&noscript=1"
-  /></noscript>
 
   <Nav />
 
