@@ -25,7 +25,7 @@ const aboutLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const OFFER = 'https://soullabgymoffer.com/offer';
+const OFFER = 'https://offer.soullabgym.com';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => currentPath === href;
 const inGroup = (links: { href: string }[]) => links.some((l) => isActive(l.href));
